@@ -228,19 +228,29 @@ window.createWorld = function (canvas, opts) {
     clouds(g, 40, 140, -36, -22, 9); const p = plane(); g.add(p); updates.push(t => { p.position.set(6, Math.sin(t * .7) * .8 - 1, 0); p.rotation.z = -.08 + Math.sin(t * .4) * .1; });
   }
 
-  { // 3 クラビの海。石灰岩の島とロングテールボート
-    const g = G[3]; ground(g, 0x19b7bd); const sand = add(g, new T.CircleGeometry(70, 48), M(0xffe9bd), 20, .25, 62); sand.rotation.x = -Math.PI / 2; sand.scale.y = .78;
-    const shallow = add(g, new T.CircleGeometry(84, 48), M(0x6fe0d2), 20, .12, 58); shallow.rotation.x = -Math.PI / 2; shallow.scale.y = .86;
-    [[-34, -60, 15, 44], [6, -78, 20, 58], [40, -52, 13, 36], [78, -80, 22, 50], [-84, -84, 24, 52], [24, -44, 6, 17]].forEach(([x, z, w, h], n) => {
-      const q = new T.IcosahedronGeometry(1, 3), P = q.attributes.position;
-      for (let i = 0; i < P.count; i++) { const a = Math.atan2(P.getZ(i), P.getX(i)), y = P.getY(i), b = 1 + Math.sin(a * 5 + n) * .1 + Math.sin(y * 9 + a * 3) * .07 - (y < -.02 && y > -.3 ? .1 : 0); P.setXYZ(i, P.getX(i) * b, y, P.getZ(i) * b); }
-      q.computeVertexNormals(); const m = add(g, q, M(0xd9c6a8), x, h * .28, z); m.scale.set(w, h * .72, w * .9);
-      const tufts = []; for (let i = 0; i < 26; i++) { const a = rnd(6.283), e = rnd(.35, 1.5), s = w * rnd(.16, .3); tufts.push({ x: x + Math.cos(a) * Math.cos(e) * w, y: h * .28 + Math.sin(e) * h * .72, z: z + Math.sin(a) * Math.cos(e) * w * .9, sx: s * 1.3, sy: s, sz: s, c: i % 2 ? 0x2f8f4e : 0x4bab58 }); }
-      inst(g, new T.IcosahedronGeometry(1, 1), new T.MeshStandardMaterial({ flatShading: true, roughness: .9 }), tufts);
+  { // 3 水上マーケット。運河の両岸の高床の店と、果物を積んだ小舟
+    const g = G[3]; ground(g, 0x6fae4a, -.4); add(g, box(30, .5, 300), new T.MeshStandardMaterial({ color: 0x3fa08c, roughness: .3, metalness: .2 }), 0, .05, -60);
+    add(g, box(64, .5, 40), M(0xb07a4a), 0, .55, 38); const pl = []; for (let i = 0; i < 20; i++) pl.push({ x: 0, y: .82, z: 19 + i * 2, sx: 64 }); inst(g, box(1, .04, .14), M(0x7d5230), pl);
+    const wall = [], roof = [], legs = [], deck = [], sign = [], goods = [], R = new T.ConeGeometry(1, 1, 4); R.rotateY(Math.PI / 4);
+    const tone = [0xd98a4e, 0xc9704f, 0xe3b062, 0x5fa39a, 0xd77a8c], fruit = [0xff8a1c, 0xffd23f, 0xe0195f, 0x7ac943, 0xb5179e];
+    [1, -1].forEach(s => { for (let i = 0; i < 9; i++) {
+      const x = s * 21, z = 8 - i * 14, h = rnd(6, 9);
+      wall.push({ x, y: 2 + h / 2, z, sx: 10, sy: h, sz: 12, c: tone[(i + (s > 0 ? 2 : 0)) % 5] }); roof.push({ x, y: 2 + h + 2.2, z, sx: 10, sy: 4.6, sz: 11, c: i % 2 ? 0xb5432f : 0x8c3a2a });
+      deck.push({ x: s * 14.6, y: 1.7, z, sx: 4, sy: .35, sz: 13 }); sign.push({ x: s * 14.4, y: 6.2, z, sx: 5, sy: .25, sz: 12, c: [0xff5c8a, 0xffb81c, 0x35c6b5][i % 3] });
+      for (let k = 0; k < 4; k++) legs.push({ x: s * (13 + (k % 2) * 3), y: .8, z: z + (k < 2 ? -5 : 5) });
+      for (let k = 0; k < 12; k++) goods.push({ x: s * (13.6 + (k % 2) * .9), y: 2.3, z: z - 5 + k * .9, sx: .5, sy: .5, sz: .5, c: fruit[(k >> 1) % 5] });
+    } });
+    const col = () => new T.MeshStandardMaterial({ roughness: .85, flatShading: true });
+    inst(g, box(1, 1, 1), col(), wall); inst(g, R, col(), roof); inst(g, box(1, 1, 1), M(0x9a6238), deck); inst(g, box(1, 1, 1), col(), sign); inst(g, cyl(.22, .22, 2.4, 6), M(0x6b4226), legs); const ball = new T.SphereGeometry(1, 8, 6); inst(g, ball, col(), goods);
+    const lamps = []; [1, -1].forEach(s => { for (let i = 0; i < 9; i++) lamps.push({ x: s * 12.6, y: 5.2, z: 8 - i * 14 }); }); inst(g, ball, M(0xff5a3c, .6), lamps.map(q => ({ ...q, sx: .7, sy: .85, sz: .7 })));
+    const bs = Array.from({ length: 7 }, (_, n) => { // 売り子の小舟
+      const b = new T.Group(), h = new T.SphereGeometry(1, 14, 8, 0, 6.3, Math.PI / 2, Math.PI / 2), c = add(b, h, new T.MeshStandardMaterial({ color: 0x8a4f2a, side: T.DoubleSide, flatShading: true }), 0, 1, 0); c.scale.set(1.7, 1, 5.6);
+      add(b, box(2.4, .15, 7), M(0xb07a4a), 0, .75, 0); const f = []; for (let k = 0; k < 42; k++) f.push({ x: -.85 + (k % 4) * .56, y: 1.1 + (k % 3) * .16, z: -3 + ((k / 4) | 0) * .5, sx: .32, sy: .32, sz: .32, c: fruit[((k / 8) | 0) % 5] }); inst(b, ball, col(), f);
+      add(b, new T.CapsuleGeometry(.5, .9, 4, 8), M([0x2f6fb5, 0xe0195f, 0x7a4fb5][n % 3]), 0, 1.9, 3.3); add(b, new T.SphereGeometry(.42, 10, 8), M(0xe2b48c), 0, 3, 3.3); add(b, new T.ConeGeometry(1.15, .75, 14), M(0xf0d58a), 0, 3.55, 3.3);
+      g.add(b); return b;
     });
-    const bs = [[0xff5c8a, -6, -8, 1], [0xffb81c, 22, -16, .6], [0xff7a1c, 44, -2, .8]].map(q => { const b = boat(q[0]); g.add(b); return [b, ...q.slice(1)]; });
-    updates.push(t => bs.forEach(([b, x, z, v], i) => { b.position.set(((x - t * 2 * v + 9060) % 120) - 60, .5 + Math.sin(t * 1.3 + i) * .2, z); b.rotation.x = Math.sin(t + i) * .05; }));
-    palms(g, [[30, 20, 11], [37, 26, 13], [45, 16, 10], [-34, 42, 11]]); clouds(g, 7, 130, 74, 96, 1.2);
+    updates.push(t => bs.forEach((b, n) => { const s = n % 2 ? 1 : -1, u = (t * 2.2 * (.7 + n * .08) + n * 19) % 120; b.position.set(s * (3.6 + (n % 3) * 1.6), .3 + Math.sin(t * 1.5 + n) * .1, s > 0 ? 12 - u : -108 + u); b.rotation.y = s > 0 ? 0 : Math.PI; b.rotation.z = Math.sin(t * 1.2 + n) * .05; }));
+    const sp = []; for (let i = 0; i < 22; i++) sp.push([(i % 2 ? 1 : -1) * rnd(30, 60), rnd(-110, 10), rnd(11, 19)]); palms(g, sp); clouds(g, 7, 130, 74, 96, 1.2);
   }
   { // 7 フルムーンパーティー
     const g = G[7]; const sea = ground(g, 0x3a3fa0); sea.material = new T.MeshStandardMaterial({ color: 0x3f47b4, metalness: .45, roughness: .3 });
@@ -288,7 +298,7 @@ window.createWorld = function (canvas, opts) {
   }
   // [場面, x, y, z, 間隔, 大きさ, 向き, だれ]
   // [場面, 足もとの高さ, 乗りもの・だれ]。地上の立ち位置は placeCrew() が画面の形に合わせて決める
-  const CREW = [[0, 0, 'plane'], [1, .3, 'boat'], [2, 0], [3, .3], [4, .5], [5, 0], [6, .1], [7, .2, 'bull'], [8, 0, 'plane']], walkers = [];
+  const CREW = [[0, 0, 'plane'], [1, .3, 'boat'], [2, 0], [3, .85], [4, .5], [5, 0], [6, .1], [7, .2, 'bull'], [8, 0, 'plane']], walkers = [];
   CREW.forEach(([gi, y, how]) => {
     const team = MEMBERS.filter(d => how !== 'bull' || d.n === 'ぶる').map(member), host = new T.Group(); G[gi].add(host); how === 'plane' ? host.position.set(0, 1.45, -5.5) : walkers.push([gi, y, host, how]);
     if (how === 'boat') { const b = boat(0xff5c8a); b.children[1].visible = false; b.children.slice(2, 6).forEach(m => { m.visible = false; }); b.scale.setScalar(1.15); b.position.set(.6, 0, 0); host.add(b); }
@@ -314,7 +324,7 @@ window.createWorld = function (canvas, opts) {
     { a: 0x14104a, b: 0x7a3f8f, l: 0xbfc4ff, i: 1.7, h: 1.1, st: 1, o: [90, 120, 26, 0xfff2cf], p: [-17, 7, 24], t: [0, 1, 0] },
     { a: 0x5b7fd0, b: 0xffa58f, l: 0xffd9b0, i: 2.4, h: 1.3, st: .1, o: [-150, 42, 34, 0xfff0b8], p: [-24, 8, 42], t: [0, 22, -52] },
     { a: 0x1a0d3d, b: 0x8c2f63, l: 0xffb5c8, i: 1, h: 1.3, st: .5, o: [60, 210, 15, 0xfff2cf], p: [1, 5.5, 44], t: [0, 9, -30] },
-    { a: 0x1d8fd8, b: 0xbff0ee, l: 0xfff6dc, i: 2.7, h: 1.6, st: 0, o: [-190, 250, 24, 0xffffff], p: [-14, 7, 38], t: [2, 12, -30] },
+    { a: 0x1d8fd8, b: 0xbff0ee, l: 0xfff6dc, i: 2.7, h: 1.6, st: 0, o: [-190, 250, 24, 0xffffff], p: [-3, 10, 42], t: [1, 8, -30] },
     { a: 0x49358f, b: 0xff8660, l: 0xffb48c, i: 1.9, h: 1.2, st: .25, o: [-120, 60, 38, 0xffdf9a], p: [-12, 17, 58], t: [4, 30, -44] },
     { a: 0x2c8fe0, b: 0xc8ecf4, l: 0xfff3d6, i: 2.7, h: 1.5, st: 0, o: [230, 260, 24, 0xffffff], p: [-15, 6, 32], t: [0, 13, -30] },
     { a: 0x151050, b: 0x5e3a94, l: 0xcfd2ff, i: 1.5, h: 1.05, st: .8, o: [62, 150, 48, 0xfff4d2], p: [-27, 15, 48], t: [0, 12, -20] },

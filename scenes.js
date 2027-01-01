@@ -69,7 +69,7 @@ window.makeScenes = function (k) {
       this.cam = (u, t, P, L) => { const a = mix(-.5, .38, ease(u)), r = mix(11, 15, u); P.set(5.6 - Math.sin(a) * -r * .8, mix(2.1, 6.4, ease(u)), Math.cos(a) * r); L.set(4.5, mix(1.6, 4.4, u), -9); };
     }
   },
-  { // 3 平日は昼に仕事、17時に解放
+  { // 3 平日は昼に仕事、夕方から解放
     env: { z: 0x3b86d6, h: 0xd8ecf5, sun: [-.62, .6, -.5], sc: 0xfff2d6, cl: .5, l: 0xfff3dc, i: 3, hm: 1.1, gr: 0x8a7f78, fog: .0022, bl: .35, ex: .95, veil: 0xffffff, live: 1 }, shadow: 13,
     build(g) {
       const wood = k.patch(new T.MeshStandardMaterial({ color: 0xa9744a, roughness: .55 }), {}, 'float wx=vWP.x*2.2;float wl=smoothstep(.0,.05,fract(wx))*smoothstep(1.,.95,fract(wx));diffuseColor.rgb*=mix(.35,1.,wl)*(.72+.5*fb(vec2(wx*2.+hh(vec2(floor(wx),3.))*20.,vWP.z*.35)));'); add(g, box(40, .4, 26), wood, 0, -.2, 2); const tm = towers(.1, .1);

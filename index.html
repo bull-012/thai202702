@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タイ旅 2027</title>
+<meta name="claude:search" content="2027年2月19日から23日のバンコクとアユタヤ旅行のしおり（計画案）。スクロールすると3Dの世界を飛行機、寺院、屋台街、遺跡、満月の夜とめぐり、タップでランタンを飛ばせる。下に日程表、フライト候補、予算、予約ToDo、持ち物チェックリスト、現地情報が続く。three.js を使った旅程表、itinerary。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{--plum:#2b0d33;--plum2:#43184d;--gold:#ffb81c;--pink:#e0195f;--teal:#0b766c;--paper:#fff;--soft:#fff0cc;--line:#ead9b4;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gold);color:var(--plum);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:14px}
+h3{font-size:20px;line-height:1.4;margin:0 0 8px;font-weight:900}
+p{margin:0 0 12px;max-width:42em}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.small{font-size:14px;line-height:1.65}
+
+/* 3D の旅 */
+#trip{position:relative;background:linear-gradient(#14104a,#7a3f8f);color:#fff;touch-action:pan-y}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#stage canvas{width:100%;height:100%;display:block}
+#days{position:absolute;right:max(10px,1.5vw);top:50%;transform:translateY(-50%);display:grid}
+#days a{width:44px;height:44px;display:grid;place-items:center}
+#days a::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#2b0d3366}
+#days a.on::before{background:var(--gold);border-color:var(--gold);scale:1.45}
+#fly{position:absolute;right:16px;top:16px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--gold);color:var(--plum);font-weight:900}
+.stops{margin-top:-100vh;margin-top:-100svh;position:relative;pointer-events:none}
+.stop{height:150vh;height:150svh}
+.stop>div{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 66px 5vh 16px}
+.say{width:min(430px,100%);background:#2b0d33e8;border-radius:20px;padding:18px 20px;pointer-events:auto}
+.say b{display:block;color:var(--gold);font-size:15px}
+.say h2{word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(23px,3.4vw,34px);margin:2px 0 8px}
+.say h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:4px 0 10px}
+.say p{margin:0;font-size:15px;line-height:1.7}
+.say p+p{margin-top:8px}
+@media(min-width:800px){.stop>div{align-items:center;padding-left:5vw}.say{padding:26px 28px}}
+.flat #stage{height:60vh;position:relative}.flat .stops{margin-top:0}.flat .stop,.flat .stop>div{height:auto}.flat .stop>div{padding:10px 16px}.flat #days,.flat #fly{display:none}
+
+/* しおり */
+nav{position:sticky;top:0;z-index:5;background:var(--plum);overflow-x:auto;scrollbar-width:none}
+nav div{display:flex;max-width:1240px;margin:auto;padding:0 max(8px,3.6vw)}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:11px 12px;font-size:15px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+.band>p{max-width:1160px}
+.plum{background:var(--plum);color:#fff}.white{background:var(--paper)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px 34px;margin-top:26px}
+.facts strong{display:block;font-size:clamp(25px,3vw,34px);line-height:1.25;font-weight:900}
+.day{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:3px solid var(--plum)}
+.day header strong{display:block;font:400 42px/1.1 "Dela Gothic One",sans-serif}
+.day header span{font-weight:700}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:9px 0}
+.ev time{font-weight:900;font-variant-numeric:tabular-nums}
+.ev p{margin:0;font-size:15px;line-height:1.65}
+@media(max-width:760px){.day{grid-template-columns:minmax(0,1fr)}.day header strong{display:inline;margin-right:10px;font-size:34px}}
+.warn{background:var(--pink);color:#fff;border-radius:18px;padding:20px 24px;margin-top:22px}
+.warn p:last-child{margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 48px;margin-top:24px}
+.cols ul{margin:0;padding-left:1.2em}.cols li{margin-bottom:7px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px auto 10px}
+th,td{text-align:left;vertical-align:top;padding:11px 10px 11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:900}.pick{background:var(--soft)}.pick td:first-child{padding-left:10px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:7px 0;font-weight:700}
+.bar i{display:block;height:22px;border-radius:6px;background:linear-gradient(90deg,var(--gold) var(--lo),#ffb81c55 var(--lo));width:var(--hi)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar>div{grid-column:1/-1;grid-row:2}table{font-size:14px}.stack thead{display:none}.stack tr{display:block;padding:10px}.stack td{display:block;border:0;padding:2px 0!important}.stack tr{border-bottom:1px solid var(--line)}.stack td:first-child{font-weight:900}}
+label{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.6}
+label input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal)}
+label:has(:checked) span{text-decoration:line-through;opacity:.6}
+.n{font-weight:400;font-size:15px}
+footer{background:var(--plum);color:#fff;padding:34px max(5vw,16px) 50px}
+footer>*{max-width:1160px;margin-inline:auto}footer li{margin-bottom:4px}
+</style>
+</head>
+<body>
+
+<section id="trip" aria-label="3Dでめぐる旅">
+  <div id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div id="days"></div>
+    <button id="fly" type="button">ランタンを飛ばす</button>
+  </div>
+  <div class="stops">
+    <article class="stop" id="s0"><div><div class="say"><b id="count">2027年2月19日(金) 夜 出発</b><h1>満月のタイへ</h1><p>2/19(金)夜〜2/23(火・祝)、バンコクとアユタヤ。休むのは月曜の1日だけ。</p><p>スクロールで旅が進みます。景色をタップするとランタンが飛びます。</p></div></div></article>
+    <article class="stop" id="s1"><div><div class="say"><b>2/20(土) 朝</b><h2>着いたら、<wbr>川辺の寺院へ</h2><p>早朝に到着。荷物を預けて、涼しい午前のうちに王宮、ワット・ポー、渡し船でワット・アルン。</p></div></div></article>
+    <article class="stop" id="s2"><div><div class="say"><b>2/20(土) 夜</b><h2>ヤワラートで食べ歩き</h2><p>中華街の屋台をはしご。翌日は酒類の販売が原則禁止なので、乾杯はこの夜に。</p></div></div></article>
+    <article class="stop" id="s3"><div><div class="say"><b>2/21(日) 昼</b><h2>列車でアユタヤ</h2><p>9:05の列車で約75分。れんがの仏塔と、木の根に抱かれた仏頭の古都へ。</p></div></div></article>
+    <article class="stop" id="s4"><div><div class="say"><b>2/21(日) 夜</b><h2>満月の夜、<wbr>ろうそくの行列</h2><p>この日は万仏節（マカブーチャ）。ろうそくを手に本堂を3周する「ウィアンティアン」に出会える、年に一度の夜です。</p></div></div></article>
+    <article class="stop" id="s5"><div><div class="say"><b>2/22(月)</b><h2>合宿か自由日、<wbr>夜は川風</h2><p>昼は作業や買い物に使える予備日。夕方からチャオプラヤー川へ出て、最後の夜景を。</p></div></div></article>
+    <article class="stop" id="s6"><div><div class="say"><b>2/23(火・祝)</b><h2>朝の便で、<wbr>夕方には東京</h2><p>朝の便なら17時ごろ羽田着。翌日の仕事に響かせずに帰れます。</p></div></div></article>
+  </div>
+</section>
+
+<nav aria-label="しおりの目次"><div><a href="#plan">日程</a><a href="#flight">フライト</a><a href="#stay">宿</a><a href="#money">予算</a><a href="#todo">ToDo</a><a href="#pack">持ち物</a><a href="#info">現地情報</a><a href="#trip">3Dへ</a></div></nav>
+
+<section class="band plum">
+  <h2>有休1日で、現地まる3日</h2>
+  <p>これは計画案です。航空券も宿もまだ予約していません。日程、人数、行き先は変更できます。</p>
+  <div class="facts">
+    <div><strong>2/19 → 2/23</strong>金曜の深夜に発ち、天皇誕生日の火曜に帰る</div>
+    <div><strong>バンコク3連泊</strong>宿は移らず、アユタヤは日帰り</div>
+    <div><strong>1人 約12〜25万円</strong>航空券の取り方でほぼ決まる概算</div>
+    <div><strong>2/21は満月の祝日</strong>特別な夜。ただし酒類は原則販売禁止</div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <h2>日程</h2>
+  <p>時刻は目安です。土曜の時刻は早朝着の便を前提にしています。</p>
+  <div id="sched"></div>
+  <div class="warn"><h3>2/21(日)は、お酒を買えない・出せない店が大半です</h3><p>万仏節は全国で酒類の販売が原則禁止です。ホテル、国際空港、許可を受けた一部の店は例外とされますが、店ごとに確認が要ります。2/22(月)は振替休日で、禁止の対象は宗教日当日だけという情報です。</p></div>
+</section>
+
+<section class="band white">
+  <h2>前回のマレーシア旅から変えたこと</h2>
+  <div class="cols">
+    <div><h3>観光を先、作業を後に</h3><p>前回は合宿が延びて、観光の日がなくなりました。今回は外せない予定を土日に置き、月曜を作業と予備の日にします。</p></div>
+    <div><h3>宿を動かさない</h3><p>前回はペナンからKLへの移動に1日使いました。今回は3泊とも同じ宿。鉄道で日帰りできるアユタヤを選びました。</p></div>
+    <div><h3>乗り継ぎなしの直行便</h3><p>前回は乗り継ぎ85分で、公表の最低時間を下回っていました。東京〜バンコクは直行便が多く、この心配が要りません。</p></div>
+    <div><h3>予定を詰めない</h3><p>前回は昼食に2時間、夜は2:30まで。実際の過ごし方に合わせ、夜の予定は1日1つにしています。</p></div>
+  </div>
+</section>
+
+<section class="band white" id="flight" style="padding-top:0">
+  <h2>フライト候補</h2>
+  <p>行きは羽田の深夜便、帰りは朝の便がおすすめです。下の時刻は検索で集めたもので、2027年2月分を航空会社では確認できていません。予約画面の時刻を正としてください。</p>
+  <table class="stack"><thead><tr><th>区間</th><th>便</th><th>時刻の目安</th><th>ひとこと</th></tr></thead><tbody>
+    <tr class="pick"><td>行き 羽田→バンコク</td><td>NH849／TG661／JL033</td><td>0:05〜1:20発 → 4:35〜5:50着</td><td>土曜をまるごと使える</td></tr>
+    <tr class="pick"><td>帰り バンコク→羽田</td><td>NH848</td><td>9:10発 → 16:55着</td><td>時刻は2つの情報源で一致</td></tr>
+    <tr><td>帰り バンコク→羽田</td><td>JL032</td><td>9:50ごろ発 → 17:30着</td><td>朝が少し楽</td></tr>
+    <tr><td>帰り バンコク→羽田</td><td>TG682（夜行）</td><td>23:15発 → 翌6:55着</td><td>火曜も遊べるが、水曜朝に着く</td></tr>
+  </tbody></table>
+  <div class="warn"><h3>予約する日付は「2/20(土)」です</h3><p>0時台に出る便なので、航空券の日付は2/20。集合は前日の2/19(金)21:30です。2/19発で取ると、1日早い便になります。</p></div>
+</section>
+
+<section class="band" id="stay">
+  <h2>宿はアソーク／スクンビット駅の近くに</h2>
+  <p>BTSとMRTが交わる場所です。今回の行き先はほとんどMRTブルーライン1本で着きます。</p>
+  <div class="cols">
+    <div><h3>乗り換えなしで行ける場所</h3><ul><li>王宮、ワット・ポー：サナームチャイ駅</li><li>ヤワラート：ワット・マンコン駅</li><li>アユタヤ行きの列車：バンスー駅（クルンテープ・アピワット中央駅）</li></ul></div>
+    <div><h3>選ぶときの条件</h3><ul><li>2/20〜2/23の3泊、無料キャンセル付き</li><li>早朝から荷物を預けられる。できれば早めに入室できる</li><li>合宿をするなら、大きな机とWi-Fiのある部屋かコワーキング</li><li>民泊は建物の規約で禁止のことがある。人数が多くてもホテルかサービスアパートが安心</li></ul></div>
+  </div>
+</section>
+
+<section class="band plum" id="money">
+  <h2>1人あたり約12〜25万円</h2>
+  <p>濃い色が下限、薄い色が上限です。航空券は検索で見えた2月の価格帯（LCCなどで6〜7万円台、大手は16万円前後の例）から。それ以外は私の見積もりです。</p>
+  <div id="bars"></div>
+  <p class="small" style="margin-top:16px">1バーツ＝約4.8円（2026年12月末は4.76円前後）。ざっくり「バーツ×5」で暗算できます。お土産と夜遊びは含みません。</p>
+</section>
+
+<section class="band white" id="todo">
+  <h2>いつまでに、何をするか</h2>
+  <p>チェックはこの端末のブラウザにだけ保存されます。</p>
+  <div class="cols" id="todos"></div>
+</section>
+
+<section class="band" id="pack">
+  <h2>持ち物</h2>
+  <div class="cols" id="packs"></div>
+</section>
+
+<section class="band white" id="info">
+  <h2>現地情報</h2>
+  <div class="cols">
+    <div><h3>入国</h3><ul><li>観光のビザなし滞在は30日まで（2026年9月15日に60日から短縮）。今回は範囲内です。</li><li>TDAC（デジタル到着カード）は全員必須。到着日を含む3日前から、<a href="https://tdac.immigration.go.th/">公式サイト</a>で無料。料金を取るサイトは偽物です。</li><li>電子タバコ・加熱式タバコは持ち込み禁止。罰金などの対象になります。</li></ul></div>
+    <div><h3>お金</h3><ul><li>王宮 500バーツ、ワット・ポー 300、ワット・アルン 200（2026年の情報）。</li><li>屋台は現金が基本。小額紙幣を用意。</li><li>タイの空港出国料1,120バーツは航空券代に含まれます。</li></ul></div>
+    <div><h3>移動</h3><ul><li>市内はMRTとBTS、夜や荷物があるときは配車アプリ（Grab、Bolt）。</li><li>トゥクトゥクは乗る前に料金を決める。</li><li>「今日は王宮が休み」と声をかけてくる人は詐欺の定番。入口まで行って確かめる。</li></ul></div>
+    <div><h3>服装と寺院</h3><ul><li>肩と膝を隠す。王宮は特に厳しく、短パンや袖なしは入れません。</li><li>本堂では靴を脱ぐ。女性は僧侶に触れない。</li><li>昼は33℃前後、屋内は冷房が強い。薄手の長袖を1枚。</li></ul></div>
+    <div><h3>空気（PM2.5）</h3><ul><li>2月は乾季で、大気が悪くなりやすい時期です。2026年2月は基準値37.5を超えた日がありました。</li><li><a href="https://www.iqair.com/thailand/bangkok">IQAir</a>を朝に確認。悪い日は月曜の屋内予定と入れ替えます。</li></ul></div>
+    <div><h3>治安と緊急連絡先</h3><ul><li>カンボジア国境の周辺には外務省の危険情報が出ています（2026年7月時点で30km以内はレベル3）。今回の行き先は国境から離れていますが、出発前に<a href="https://www.anzen.mofa.go.jp/">海外安全ホームページ</a>を確認。</li><li>観光警察 1155／警察 191／救急 1669</li><li>在タイ日本国大使館 +66-2-207-8500、+66-2-696-3000</li></ul></div>
+  </div>
+</section>
+
+<footer>
+  <h3>情報源と確かめ方</h3>
+  <p class="small">2027年1月1日時点の検索結果をもとにしています。予約前と出発前に公式の情報で確認してください。公開ページなので、氏名、予約番号、宿の住所は載せません。</p>
+  <ul class="small">
+    <li>祝日と酒類：<a href="https://www.officeholidays.com/holidays/thailand/makha-bucha">Office Holidays</a>、<a href="https://www.thailandstarterkit.com/lifestyle/thailand-public-holidays-2027/">Thailand Starter Kit</a>、<a href="https://www.nationthailand.com/news/general/40062977">The Nation</a></li>
+    <li>入国：<a href="https://kentar-thailand.com/thailand-visa-exemption-30-days-2026/">ビザ免除30日</a>、<a href="https://www.anzen.mofa.go.jp/m/mbimmigration_007.html">外務省</a>、<a href="https://www.arukikata.co.jp/areainfo/th-immigration/">地球の歩き方</a></li>
+    <li>フライト：<a href="http://shindai.co.th/air-schedule/japan/index.shtml">シンダイ</a>、<a href="http://access-a.net/thailand/th-flight-tokyo/">発着ダイヤ一覧</a>、<a href="https://www.jal.co.jp/jp/ja/info/2026/inter/asia/">JAL</a>、<a href="https://www.tour.ne.jp/w_air/info/TH/">トラベルコ（価格）</a></li>
+    <li>アユタヤの列車：<a href="https://x.com/ThaiTrainGuide/status/2116132260403388638">Thai Train Guide</a>、<a href="https://www.visit-thailand.org/cities/31-ayutthaya/bangkok-to-ayutthaya-by-train">時刻と運賃</a></li>
+    <li>寺院と行列：<a href="https://thebettervacation.com/bangkok-city/grand-palace-bangkok/">王宮</a>、<a href="https://www.thaizer.com/public-holiday-for-makha-bucha-day/">万仏節の過ごし方</a></li>
+    <li>空気：<a href="https://www.nationthailand.com/thailand/bangkok/40062623">2026年2月のPM2.5</a>　為替：<a href="https://jpy-thb.com/">両替レート比較</a>　空港出国料：<a href="https://blog.wego.com/thailand-airport-departure-fee-to-increase/">Wego</a></li>
+    <li>モバイルバッテリー：<a href="https://www.jal.co.jp/jp/ja/info/2026/other/260330/">JAL</a>　大使館：<a href="https://www.th.emb-japan.go.jp/itpr_en/embassy_index.html">在タイ日本国大使館</a></li>
+  </ul>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s), put = (s, h) => { $(s).innerHTML = h; };
+const days = [
+ ['2/19','金','羽田に集合',[['21:30','羽田空港に集合','便によってターミナルが違います。軽く食べてから搭乗。']]],
+ ['2/20','土','寺院めぐりと中華街',[
+  ['0〜1時台','羽田を出発','機内で寝る。TDACの控えをスマホに保存しておく。'],
+  ['5時ごろ','スワンナプーム空港に到着','入国、両替、SIM。配車アプリか鉄道で宿へ行き、荷物を預けて朝食。'],
+  ['8:30','王宮とワット・プラケオ','開門と同時に入る。500バーツ。眠ければここを削る。'],
+  ['10:30','ワット・ポー → 渡し船 → ワット・アルン','大きな寝釈迦仏を見て、対岸の仏塔へ。'],
+  ['12:30','昼食、マッサージ、宿で昼寝','深夜便の疲れをここで抜く。入室は15時ごろから。'],
+  ['18:30','ヤワラートで食べ歩き','海鮮、麺、デザート。0時からは酒類の販売禁止。']]],
+ ['2/21','日・万仏節','アユタヤと満月の行列',[
+  ['8:30','クルンテープ・アピワット中央駅','切符は駅の窓口だけで、予約も座席指定もなし。祝日なので早めに。'],
+  ['9:05','列車でアユタヤへ','約75分、50バーツ前後。満席なら普通列車か配車で。'],
+  ['10:20','遺跡めぐり','トゥクトゥクを時間で借りて、ワット・マハタート、ワット・プラシーサンペット、ワット・チャイワッタナーラーム。昼は川エビ。'],
+  ['15時前後','列車でバンコクへ','14:40と15:00の2説あり。着いたら最初に駅で確認。'],
+  ['17:30','ウィアンティアンを見学','大理石寺院（ワット・ベンチャマボピット）か、黄金の丘（ワット・サケット）。白っぽい服が目安。時刻は寺の告知で確認。'],
+  ['20:00','夕食','この日は乾杯なしが基本。']]],
+ ['2/22','月・振替休日','合宿／自由日と川の夜景',[
+  ['10:00','合宿、または自由行動','作業は18時で終わりと決めておく。合宿なしなら、買い物、カフェ、料理教室など。'],
+  ['18:00','チャオプラヤー川で夕景','水上バスか、川沿いのレストラン。'],
+  ['20:00','最後の夕食と買い出し','翌朝が早いので、荷造りは夜のうちに。']]],
+ ['2/23','火・祝','帰国',[
+  ['5:45','宿を出発','9時台の便の場合。早朝なので車で空港へ。'],
+  ['9:10〜9:50','バンコクを出発','約6時間。'],
+  ['17時ごろ','羽田に到着','時差は2時間。夕食は東京で。']]]];
+put('#sched', days.map(([d,w,t,e]) => `<section class="day"><header><strong>${d}</strong><span>${w}　${t}</span></header><div>${e.map(([h,a,b]) => `<div class="ev"><time>${h}</time><div><h3 style="margin:0;font-size:17px">${a}</h3><p>${b}</p></div></div>`).join('')}</div></section>`).join(''));
+
+const cost = [['航空券',7,16],['宿 3泊',2.4,4.5],['食費',1.5,2.5],['交通・観光',1,1.5]];
+put('#bars', cost.map(([n,a,b]) => `<div class="bar"><span>${n}</span><div><i style="--hi:${b/16*100}%;--lo:${a/b*100}%"></i></div><span>${a}〜${b}万円</span></div>`).join(''));
+
+const lists = { '#todos': [
+ ['今週中',['日程と人数を決める（2/22に休めるか）','航空券を予約する。行きの日付は2/20','宿を無料キャンセル付きで押さえる','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
+ ['2月上旬まで',['海外旅行保険（カード付帯の条件も確認）','eSIMかローミングを決める','配車アプリを入れ、カードとSMS認証を済ませる','月曜に合宿をするなら場所を予約','外務省「たびレジ」に登録']],
+ ['出発直前',['2/18に：TDACを提出（到着日 2/20、入国地はスワンナプーム空港）','アユタヤの列車時刻を確認（タイ国鉄 1690）','行列を見る寺の開始時刻を確認','PM2.5と海外安全情報を確認','2/18ごろ：オンラインチェックイン']]
+], '#packs': [
+ ['忘れたら困るもの',['パスポートとコピー','クレジットカード2枚以上、現金','スマホと充電器','常備薬、整腸剤','モバイルバッテリー。1人2個まで、機内持ち込みのみ。機内での使用は不可（容量の上限は航空会社で確認）']],
+ ['服',['Tシャツ4〜5枚、下着と靴下','長ズボンか長いスカート（寺院用）','薄手の長袖（冷房、日よけ）','脱ぎやすい靴とサンダル','羽田用の上着。2月の東京は冬']],
+ ['タイの2月に',['PM2.5対応マスク（N95、KF94など）','日焼け止め、帽子、サングラス','虫よけ、かゆみ止め','ウェットティッシュ、ポケットティッシュ','変換プラグ。日本のA型が挿さる所が多いが、念のため','PC（合宿をする人）']]
+]};
+let st = {}; try { st = JSON.parse(localStorage.getItem('thai2027.checks')) || {}; } catch (e) {}
+for (const id in lists) put(id, lists[id].map(([t,a],i) => `<div><h3>${t}</h3>${a.map((x,j) => { const k = `${id.slice(1)}-${i}-${j}`; return `<label for="${k}"><input type="checkbox" id="${k}" ${st[k] ? 'checked' : ''}><span>${x}</span></label>`; }).join('')}</div>`).join(''));
+document.addEventListener('change', e => { if (e.target.type !== 'checkbox') return; st[e.target.id] = e.target.checked; try { localStorage.setItem('thai2027.checks', JSON.stringify(st)); } catch (x) {} });
+
+const left = Math.ceil((new Date('2027-02-19T21:30:00+09:00') - Date.now()) / 864e5);
+if (left > 0) $('#count').textContent = `2027年2月19日(金) 夜 出発まで あと${left}日`;
+const names = ['出発','寺院の朝','ヤワラート','アユタヤ','満月の夜','川の夜景','帰国'];
+put('#days', names.map((n,i) => `<a href="#s${i}" aria-label="${n}へ" title="${n}"></a>`).join(''));
+}
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="world.js"></script>
+<script>
+{
+const trip = document.getElementById('trip'), stage = document.getElementById('stage'), canvas = document.getElementById('c');
+const stops = [...document.querySelectorAll('.stop')], dots = [...document.querySelectorAll('#days a')];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let world = null;
+try { world = createWorld(canvas, { still }); } catch (e) { console.warn('3D を表示できません', e); trip.classList.add('flat'); stage.style.display = 'none'; }
+if (world) {
+  window.world = world;
+  const onScroll = () => { const p = (scrollY - trip.offsetTop) / stops[0].offsetHeight; world.go(p); const n = Math.min(6, Math.max(0, Math.round(p))); dots.forEach((d, i) => { d.classList.toggle('on', i === n); i === n ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); }); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const sizer = new ResizeObserver(() => { world.size(); onScroll(); }); sizer.observe(stage);
+  let seen = true; const run = () => world.run(seen && !document.hidden);
+  const eye = new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; run(); }); eye.observe(stage);
+  document.addEventListener('visibilitychange', run); run();
+  const at = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; };
+  trip.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') world.look(...at(e)); });
+  trip.addEventListener('click', e => { if (!e.target.closest('a,button,.say')) world.lantern(...at(e)); });
+  document.getElementById('fly').addEventListener('click', () => { for (let i = 0; i < 7; i++) setTimeout(() => world.lantern(Math.random() * 1.5 - .6, Math.random() * .9 - .5), i * 130); });
+}
+}
+</script>
+</body>
+</html>

@@ -151,16 +151,39 @@ window.makeScenes = function (k) {
       this.cam = (u, t, P, L) => { P.set(mix(-4.5, 4, ease(u)), mix(2.4, 5.6, ease(u)), mix(18.2, 19.4, u)); L.set(0, mix(2.5, 1.9, u), 3); };
     }
   },
-  { // 8 列車でアユタヤ
-    env: { z: 0x2c7fce, h: 0xe2efe8, sun: [.6, .7, .35], sc: 0xfff4da, cl: .6, l: 0xfff0d2, i: 3.4, hm: .95, gr: 0x8a8a58, fog: .0026, bl: .22, ex: .92, veil: 0xffffff }, shadow: 34,
+  { // 8 ゾウと水浴び
+    env: { z: 0x2c7fce, h: 0xdff0e4, sun: [.45, .75, .5], sc: 0xfff4da, cl: .55, l: 0xfff0d2, i: 3.3, hm: 1, gr: 0x6a7a48, fog: .006, bl: .25, ex: .93, veil: 0xffffff }, shadow: 22,
     build(g) {
-      flat(g, 1400, 1400, rough(0x7f9a45, .05, .6), 0, -.4, -200); add(g, box(5, .5, 1200), rough(0x8d857c, 2, .5), 0, -.1, -200); [-.95, .95].forEach(x => add(g, box(.12, .2, 1200), S(0x8a7d74, .35, .9), x, .32, -200)); const mv = new T.Group(), LEN = 60; g.add(mv); const sl = []; for (let i = 0; i < 400; i++) sl.push({ y: .18, z: 200 - i * 1.5, sx: 2.8, sy: .14, sz: .5 }); inst(mv, unit, S(0x6a5a4c, .95), sl); const po = []; for (let i = 0; i < 11; i++) { po.push({ x: -5.2, y: 4, z: 180 - i * LEN, sx: .2, sy: 8, sz: .2 }); po.push({ x: -5.2, y: 7.4, z: 180 - i * LEN, sx: 2, sy: .14, sz: .14 }); } inst(mv, unit, S(0x6a5a4c, .95), po);
-      const fd = new T.Group(); [0, 1].forEach(j => { const s = new T.Group(); s.position.z = -j * 300; fd.add(s); for (let i = 0; i < 10; i++) { const m = water(i % 2 ? 0x8fae4e : 0x6f8f78, .25, .5); flat(s, 52, 26, m, (i % 2 ? 1 : -1) * (36 + (i % 3) * 4), -.3, 20 - i * 30); } trees(s, Array.from({ length: 20 }, (_, i) => [(i % 2 ? 1 : -1) * rnd(14, 90), 30 - rnd(300), rnd(8, 15)])); bushes(s, Array.from({ length: 40 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * rnd(66, 130), y: 1, z: 30 - rnd(300), s: rnd(2.5, 6), c: [0x5c8a45, 0x6f9a4c, 0x3f6f3c][i % 3] }))); for (let i = 0; i < 5; i++) { const b = new T.Group(), M = S(0x4a423e, .9); add(b, caps(.75, 1.5), M, 0, 1.35, 0).rotation.x = PI / 2; add(b, ball(.5), M, 0, 1.7, -1.6); [-.4, .4].forEach(x => { [-.8, .8].forEach(z => add(b, cyl(.14, .12, 1), M, x, .5, z)); add(b, new T.TorusGeometry(.42, .07, 6, 14, 2), S(0x2a2624, .5), x * 1.1, 1.95, -1.5).rotation.set(PI / 2, 0, x < 0 ? 2 : -1); }); b.position.set((i % 2 ? 1 : -1) * rnd(12, 24), -.4, 10 - i * 58); b.rotation.y = rnd(6); s.add(b); } }); g.add(fd);
-      const ru = new T.Group(); g.add(ru); const br = brick(0xb56a48), br2 = brick(0xa85c40); [[34, 0, 42], [62, 6, 36], [90, -2, 42], [48, -42, 26], [84, -46, 24]].forEach((q, i) => { const c = k.chedi(q[2], i % 2 ? br2 : br); c.position.set(q[0], 1.8, q[1]); ru.add(c); add(ru, box(q[2] * .72, 2.4, q[2] * .72), br2, q[0], .8, q[1]); }); add(ru, box(110, 1.6, 74), br2, 64, .3, -14); const co = []; for (let i = 0; i < 18; i++) co.push({ x: 18 + (i % 9) * 10, y: 1 + (2 + (i * 7) % 6) / 2, z: i < 9 ? 26 : 34, sx: 1, sy: 2 + (i * 7) % 6, sz: 1 }); inst(ru, cyl(1, 1.12, 1, 16), br, co); const bk = []; for (let i = 0; i < 90; i++) bk.push({ x: rnd(13, 110), y: .5, z: rnd(18, 50), sx: rnd(.6, 2), sy: rnd(.5, 1.3), sz: rnd(.6, 2), r: rnd(3) }); inst(ru, unit, br2, bk);
-      const sb = S(0xd8cfc0, .85), bu = new T.Group(); bu.position.set(20, 2, 6); bu.scale.setScalar(1.5); bu.rotation.y = -.9; ru.add(bu); add(bu, cyl(3.3, 3.7, 1, 28), br, 0, 0, 0); const lg = add(bu, ball(2.7), sb, 0, 1.25, .3); lg.scale.set(1.15, .36, .75); add(bu, lathe([[1.5, 0], [1.25, .9], [1.5, 2.1], [1.35, 2.7], [.5, 3.1], [0, 3.1]], 28), sb, 0, 1.3, -.1).scale.z = .72; [-1, 1].forEach(s => { const a = add(bu, caps(.34, 1.9), sb, s * 1.5, 2.8, .15); a.rotation.z = s * .22; }); add(bu, ball(.85, 28, 20), sb, 0, 5.1, 0).scale.y = 1.15; add(bu, ball(.9, 20, 14), sb, 0, 5.5, -.12).scale.set(1, .72, 1); add(bu, new T.ConeGeometry(.3, 1.1, 14), sb, 0, 6.5, -.1); const sash = add(bu, box(.9, 3, .1), S(0xffa41c, .7), -.5, 2.9, 1); sash.rotation.z = -.5;
-      const tr = k.train(4); g.add(tr); const cr = crew(.5); cr.forEach((p, i) => { p.position.set(.72, 1.62, -2.3 + i * 1.64 - .82 + 0); p.rotation.y = PI / 2 + .35; tr.add(p); });
-      this.update = (u, t) => { const s = t * 27; mv.position.z = wrap(s, LEN); fd.position.z = wrap(s, 300); ru.position.z = mix(-420, 4, ease(u, .1, .86)); spin(tr, 55, t); tr.position.y = .05 + Math.sin(t * 15) * .018; tr.rotation.z = Math.sin(t * 2.2) * .008; cr.forEach((p, i) => p.userData.act(t, i % 2 ? 'ride' : 'cheer')); };
-      this.cam = (u, t, P, L) => { const q = ease(u); P.set(mix(10, 12, Math.sin(q * PI)) - ease(u, .56, .86) * 3.5, mix(3.4, 5.4, q), mix(-15, 13, q)); const e = ease(u, .56, .86); L.set(mix(1, 17, e), mix(3.2, 8, e), mix(mix(-1, -9, q), -14, e)); };
+      flat(g, 500, 500, rough(0x5f8a3e, .08, .55), 0, -.5, 0);
+      const pool = new T.CircleGeometry(15, 64); pool.rotateX(-PI / 2); add(g, pool, water(0x5f8f86, .8, 1), 0, .05, 0);
+      add(g, new T.TorusGeometry(15.4, .9, 8, 80), rough(0x9a8465, 1, .4), 0, -.1, 0).rotation.x = PI / 2;
+      trees(g, Array.from({ length: 30 }, (_, i) => { const a = PI * .9 + i / 29 * PI * 1.2, d = rnd(22, 42); return [Math.cos(a) * d, Math.sin(a) * d, rnd(9, 16)]; }));
+      bushes(g, Array.from({ length: 140 }, (_, i) => { const a = PI * .85 + rnd(PI * 1.3), d = rnd(19, 60); return { x: Math.cos(a) * d, y: rnd(0, 2), z: Math.sin(a) * d, s: rnd(1.4, 4.5), c: [0x4f8a3a, 0x6f9a4c, 0x2f6b35][i % 3] }; }));
+      const skin = k.patch(new T.MeshStandardMaterial({ color: 0x8b8486, roughness: .95 }), {}, 'diffuseColor.rgb*=.78+.4*fb(vLP.xz*3.+vLP.y*4.);'), pink = S(0xb58a8c, .9);
+      const elephant = sc => {
+        const e = new T.Group(); e.scale.setScalar(sc);
+        add(e, ball(2.2, 32, 24), skin, 0, 2.9, -.4).scale.set(.95, .92, 1.35);
+        [[-1.1, -1.9], [1.1, -1.9], [-1.1, 1.3], [1.1, 1.3]].forEach(q => { add(e, cyl(.55, .62, 2.6, 16), skin, q[0], 1.3, q[1]); for (let i = -1; i <= 1; i++) add(e, ball(.14, 8, 6), S(0xe8e0d0, .6), q[0] + i * .3, .1, q[1] + .58); });
+        const head = new T.Group(); head.position.set(0, 3.9, 2.3); e.add(head);
+        add(head, ball(1.35, 32, 24), skin).scale.set(1, 1.08, .95);
+        const ears = [-1, 1].map(s => { const h = new T.Group(); h.position.set(s * 1.05, .25, -.25); const m = add(h, ball(1.25, 24, 18), skin, s * .85, -.25, 0); m.scale.set(.85, 1.1, .12); add(h, ball(.9, 20, 14), pink, s * .85, -.3, .09).scale.set(.75, 1, .1); head.add(h); return h; });
+        [-1, 1].forEach(s => { add(head, ball(.13, 10, 8), S(0x1a1414, .2), s * .78, .15, 1.02); const q = new T.CatmullRomCurve3([[s * .55, -.75, .95], [s * .7, -1.35, 1.65], [s * .62, -1.4, 2.35]].map(p => new T.Vector3(...p))); add(head, new T.TubeGeometry(q, 16, .12, 8), S(0xf3ead6, .4)); });
+        const seg = []; let par = head, at = [0, -.5, 1.15]; for (let i = 0; i < 7; i++) { const j = new T.Group(); j.position.set(...at); const r0 = .5 - i * .048; add(j, cyl(r0, r0 - .05, .62, 16), skin, 0, -.3, 0); add(j, ball(r0, 14, 10), skin); par.add(j); par = j; at = [0, -.56, 0]; seg.push(j); }
+        const tail = add(e, cyl(.1, .06, 2, 8), skin, 0, 2.5, -3.35); tail.rotation.x = .35;
+        g.add(e); return { e, head, ears, seg, tail };
+      };
+      const es = [[elephant(1.15), 0, -4, .15, 1], [elephant(.95), -10.5, -1, .9, 0], [elephant(.65), 9.5, -2.5, -.75, 0]];
+      es.forEach(([o, x, z, ry]) => { o.e.position.set(x, -.5, z); o.e.rotation.y = ry; });
+      const cr = crew(.55); cr.forEach((p, i) => { p.position.set([-5.4, -2.6, 2.9, 5.6][i], -.25, [3.6, 5.2, 5, 3.4][i]); p.rotation.y = [.6, .25, -.3, -.6][i]; g.add(p); });
+      const sp = spray(g, 240, .55, 0xe8fbff), sp2 = spray(g, 120, .4, 0xffffff), tip = new T.Vector3();
+      this.update = (u, t) => {
+        es.forEach(([o, , , , main], n) => { const w = t * 1.6 + n * 2; o.head.rotation.x = Math.sin(w) * .06 - (main ? .12 : 0); o.head.rotation.y = Math.sin(w * .6) * .18; o.ears.forEach((h, i) => { h.rotation.y = (i ? 1 : -1) * (.35 + Math.sin(w * 1.7) * .3); }); o.tail.rotation.z = Math.sin(w * 2) * .3; const lift = main ? .75 + Math.sin(t * .9) * .25 : .18; o.seg.forEach((j, i) => { j.rotation.x = i === 0 ? -lift * 1.1 : -lift * (.28 + i * .02) + Math.sin(w + i * .6) * .04; j.rotation.z = Math.sin(w * .8 + i * .5) * .05; }); });
+        g.updateMatrixWorld(); es[0][0].seg[6].localToWorld(tip.set(0, -.6, 0)); g.worldToLocal(tip);
+        sp(t * .9, (q, s, r) => [tip.x + s * q * 2.6 + (r - .75) * q * 2, tip.y + q * 5.5 - q * q * 8.5, tip.z + q * (4 + r * 4)]);
+        sp2(t * 1.3, (q, s, r) => { const i = r < .62 ? 0 : r < .75 ? 1 : r < .87 ? 2 : 3, p = cr[i].position; return [p.x + s * q * 2, .2 + Math.sin(q * PI) * 1.6, p.z + (r * 37 % 1 - .5) * q * 3]; });
+        cr.forEach((p, i) => p.userData.act(t, i % 2 ? 'ride' : 'cheer'));
+      };
+      this.cam = (u, t, P, L) => { const a = mix(-.45, .45, ease(u)); P.set(Math.sin(a) * 20, mix(4.2, 6, u), Math.cos(a) * 20); L.set(0, 3.4, -1); };
     }
   },
   { // 9 満月、ろうそくの行列

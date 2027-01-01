@@ -146,32 +146,22 @@ window.makeScenes = function (k) {
       this.cam = (u, t, P, L) => { const q = ease(u); P.set(mix(-2.2, 1.6, q), mix(3.8, 4.6, q), mix(17, 14.5, q)); L.set(0, 2.6, -8); };
     }
   },
-  { // ムエタイ観戦
-    env: { z: 0x05060c, h: 0x161a2c, sun: [.2, .9, .4], sc: 0xffffff, size: 0, cl: 0, l: 0xfff0d8, i: 1.9, hm: .5, gr: 0x202030, fog: .008, bl: .55, ex: 1.05, veil: 0x101830 }, shadow: 18,
+  { // 有給の自転車（バンクラチャオ）
+    env: { z: 0x2c7fce, h: 0xdff0e4, sun: [.4, .75, .5], sc: 0xfff4da, cl: .55, l: 0xfff0d2, i: 3.3, hm: 1, gr: 0x6a7a48, fog: .006, bl: .25, ex: .93, veil: 0xffffff }, shadow: 22,
     build(g) {
-      flat(g, 90, 90, rough(0x22222c, .8, .3), 0, 0, 0);
-      add(g, box(13, 1.4, 13), S(0x1b1f3a, .7), 0, .7, 0); add(g, box(12.2, .1, 12.2), S(0xe8e2d2, .9), 0, 1.45, 0); add(g, cyl(2.6, 2.6, .02, 40), S(0x2446b8, .8), 0, 1.52, 0);
-      [[-1, -1, 0xc8102e], [1, 1, 0x2446b8], [-1, 1, 0xf2f2f2], [1, -1, 0xf2f2f2]].forEach(([x, z, c]) => add(g, cyl(.2, .2, 3.4, 12), S(c, .5), x * 5.8, 3.1, z * 5.8));
-      [2.3, 3.1, 3.9].forEach((y, n) => { const m = S([0xc8102e, 0xf2f2f2, 0x2446b8][n], .5); [-5.8, 5.8].forEach(v => { add(g, cyl(.06, .06, 11.6, 8), m, 0, y, v).rotation.z = PI / 2; add(g, cyl(.06, .06, 11.6, 8), m, v, y, 0).rotation.x = PI / 2; }); });
-      const skin = S(0xc08a62, .55);
-      const fighter = col => { const f = new T.Group(), M = S(col, .45), body = new T.Group(); f.add(body);
-        add(body, caps(.42, .8), skin, 0, 2.15, 0); add(body, cyl(.46, .52, .62, 16), M, 0, 1.6, 0); add(body, ball(.36, 20, 14), skin, 0, 3.2, 0); add(body, new T.TorusGeometry(.35, .06, 8, 24), S(0xf2e8c0), 0, 3.34, 0).rotation.x = PI / 2;
-        const leg = s => { const l = new T.Group(); l.position.set(s * .24, 1.5, 0); add(l, caps(.17, 1.1), skin, 0, -.7, 0); body.add(l); return l; }, legs = [leg(-1), leg(1)];
-        const arm = s => { const a = new T.Group(); a.position.set(s * .52, 2.55, 0); add(a, caps(.13, .7), skin, 0, -.05, .35).rotation.x = PI / 2.6; add(a, ball(.27, 16, 12), M, -s * .12, .3, .82); body.add(a); return a; }, arms = [arm(-1), arm(1)];
-        g.add(f); return { f, body, legs, arms }; };
-      const red = fighter(0xc8102e), blue = fighter(0x2446b8);
-      const seats = []; for (let r = 0; r < 6; r++) for (let i = 0; i < 22; i++) { const x = (i - 10.5) * 1.15, d = 9 + r * 1.5; seats.push({ x, y: r * .55, z: -d, k: rnd(6), c: [0x2c2a36, 0x5a2a34, 0x24424d, 0x6a5a30][i % 4] }); if (r < 4) [-1, 1].forEach(s => seats.push({ x: s * d, y: r * .55, z: x * .75, k: rnd(6), c: [0x2c2a36, 0x5a2a34, 0x24424d][i % 3] })); }
-      const aud = people(g, seats);
-      const cr = crew(.9); cr.forEach((p, i) => { p.position.set((i - 1.5) * 2.1, 0, 8.6); p.rotation.y = PI + (1.5 - i) * .12; g.add(p); });
-      const bc = [0xfff2d0, 0xff6a6a, 0x6a9aff]; bc.forEach((c, i) => { const q = new T.ConeGeometry(2.4, 13, 24, 1, true); q.translate(0, -6.5, 0); const m = add(g, q, new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .06, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending }), (i - 1) * 4, 14, -1); m.rotation.z = (i - 1) * .18; glow(g, c, 3, (i - 1) * 4, 14, -1, 2); const l = new T.PointLight(c, 90, 30, 1.7); l.position.set((i - 1) * 4, 9, 2); g.add(l); });
-      add(g, box(11, 2.2, .3), signMat(board('MUAY THAI', '#8a0f22', '#ffe08a', 640, 128, 96), .9), 0, 8.2, -14);
-      this.update = (u, t) => {
-        const beat = t * 2.6, sway = Math.sin(t * 1.3) * .5;
-        [[red, -1, 0], [blue, 1, PI]].forEach(([o, s, off]) => { const k1 = Math.max(0, Math.sin(beat + off)), p1 = Math.max(0, Math.sin(beat * 2 + off * .5)); o.f.position.set(s * (1.35 - k1 * .35) + sway, 1.5 + Math.abs(Math.sin(beat * 2)) * .08, 0); o.f.rotation.y = -s * PI / 2; o.legs[1].rotation.x = -k1 * k1 * 1.75; o.body.rotation.x = -k1 * .22; o.arms[0].position.z = k1 > .1 ? 0 : p1 * .55; o.arms[1].position.z = 0; });
-        aud((q, i, o) => { o.position.set(q.x, q.y + Math.max(0, Math.sin(t * 4 + q.k)) * .22, q.z); o.rotation.y = 0; o.scale.setScalar(1); });
-        cr.forEach(p => p.userData.act(t, 'cheer'));
-      };
-      this.cam = (u, t, P, L) => { const a = mix(-.5, .35, ease(u)); P.set(Math.sin(a) * 19, mix(8.2, 6.6, u), Math.cos(a) * 19); L.set(0, 2.6, 0); };
+      flat(g, 400, 400, water(0x4f8f7a, .8, 1), 0, -1.6, 0);
+      const road = rough(0xb9b2a4, .8, .3); add(g, box(6, .5, 200), road, 0, -.25, -40); const post = [], rail = [];
+      for (let i = 0; i < 70; i++) [-2.9, 2.9].forEach(x => post.push({ x, y: -1, z: 40 - i * 2.4, sx: .25, sy: 1.6, sz: .25 })); inst(g, unit, S(0x8d8478, .9), post);
+      [-16, 16].forEach(x => add(g, box(22, 1, 220), rough(0x5f8a3e, .1, .55), x, -1.4, -40));
+      trees(g, Array.from({ length: 70 }, (_, i) => [(i % 2 ? 1 : -1) * rnd(7, 24), 30 - i * 2, rnd(7, 15)]));
+      bushes(g, Array.from({ length: 200 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * rnd(5.5, 20), y: rnd(-1, .6), z: rnd(-100, 35), s: rnd(.8, 2.6), c: [0x4f8a3a, 0x6f9a4c, 0x2f6b35][i % 3] })));
+      const dash = []; for (let i = 0; i < 24; i++) dash.push({ y: .02, z: 30 - i * 4, sx: .14, sy: .02, sz: 1.6 }); const line = inst(g, unit, S(0xf4efe0, .8), dash);
+      const cr = crew(.85, 1), bikes = cr.map((p, i) => { const b = new T.Group(), M = S([0xe0195f, 0x2f6fd6, 0x0b9a8a, 0xffb81c][i], .4), K = S(0x1c1c22, .6);
+        const wheels = [-1.05, 1.05].map(z => { const w = new T.Group(); w.position.set(0, .68, z); add(w, new T.TorusGeometry(.62, .07, 8, 32), K).rotation.y = PI / 2; for (let n = 0; n < 4; n++) add(w, cyl(.018, .018, 1.2, 4), S(0xcfd3d8, .3, .6)).rotation.x = n * PI / 4; b.add(w); return w; });
+        add(b, box(.1, .1, 1.7), M, 0, 1.05, 0).rotation.x = .12; add(b, box(.1, .8, .1), M, 0, 1.05, -.45); add(b, box(.1, 1, .1), M, 0, 1.15, .9).rotation.x = -.2; add(b, box(.34, .1, .5), K, 0, 1.48, -.5); add(b, box(.9, .07, .07), K, 0, 1.68, .82); add(b, box(.55, .35, .45), S(0xc9a06a, .9), 0, 1.4, 1.25);
+        p.position.set(0, .55, -.35); b.add(p); b.position.set(i % 2 ? 1.25 : -1.25, 0, 3 - i * 2.6); g.add(b); return { b, wheels, p, z: 3 - i * 2.6 }; });
+      this.update = (u, t) => { bikes.forEach((o, i) => { o.wheels.forEach(w => { w.rotation.x = t * 5; }); o.b.position.z = o.z + Math.sin(t * .8 + i) * .4; o.p.userData.act(t, i === 1 ? 'cheer' : 'ride'); }); const q = (t * 5) % 4; line.position.z = q; };
+      this.cam = (u, t, P, L) => { const q = ease(u); P.set(mix(7.5, 3.5, q), mix(4.2, 5.2, q), mix(13, 15, q)); L.set(0, 2, -3); };
     }
   },
   { // 6 ロングテールボートでワット・アルン

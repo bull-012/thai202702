@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>タイ旅 2027</title>
-<meta name="claude:search" content="2027年2月15日から22日（一部は24日まで）のバンコク旅行（アユタヤ日帰りつき）のしおり（計画案）。スクロールすると3Dの世界を飛行機、寺院、屋台街、水上マーケット、遺跡、満月のビーチパーティーとめぐり、タップでランタンを飛ばせる。下に日程表、フライト候補、予算、予約ToDo、持ち物チェックリスト、現地情報が続く。three.js を使った旅程表、itinerary。">
+<meta name="claude:search" content="2027年2月15日から22日（一部は24日まで）のバンコク旅行ワーケーションのしおり（計画案）。平日の昼は仕事、夜と週末は遊ぶ。スクロールすると3Dで羽田を離陸し、地球を越えてバンコクへ。タクシー、トゥクトゥク、キャバレーショー、ボート、列車、満月のビーチパーティーとめぐり、自動再生もできる。下に日程表、フライト候補、予算、予約ToDo、持ち物チェックリスト、現地情報が続く。three.js を使った旅程表、itinerary。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
 <style>
 :root{--plum:#2b0d33;--plum2:#43184d;--gold:#ffb81c;--pink:#e0195f;--teal:#0b766c;--paper:#fff;--soft:#fff0cc;--line:#ead9b4;color-scheme:light}
@@ -24,12 +24,17 @@ button{font:inherit;cursor:pointer}
 #trip{position:relative;background:linear-gradient(#14104a,#7a3f8f);color:#fff;touch-action:pan-y}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #stage canvas{width:100%;height:100%;display:block}
-#days{position:absolute;right:max(10px,1.5vw);top:50%;transform:translateY(-50%);display:grid}
-#days a{width:44px;height:44px;display:grid;place-items:center}
-#days a::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#2b0d3366}
-#days a.on::before{background:var(--gold);border-color:var(--gold);scale:1.45}
-#fly{position:absolute;right:16px;top:16px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--gold);color:var(--plum);font-weight:900}
-.stops{margin-top:-100vh;margin-top:-100svh;position:relative;pointer-events:none}
+#days{position:absolute;right:max(8px,1.3vw);top:50%;transform:translateY(-50%);display:grid}
+#days a{width:44px;height:min(44px,7.2vh);display:grid;place-items:center}
+#days a::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:#2b0d3366}
+#days a.done::before{background:#fff}
+#days a.on::before{background:var(--gold);border-color:var(--gold);scale:1.5}
+#now{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);min-height:44px;display:flex;align-items:center;padding:6px 18px;border-radius:99px;background:#2b0d33e8;font-weight:900;font-size:15px;line-height:1.35}
+.btns{position:absolute;right:16px;top:16px;display:flex;gap:8px}
+.btns button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:var(--gold);color:var(--plum);font-weight:900}
+#auto[aria-pressed=true]{background:var(--pink);color:#fff}
+@media(max-width:640px){.btns{top:68px;right:auto;left:16px}}
+.stops{margin-top:-100vh;margin-top:-100svh;position:relative;pointer-events:none;overflow-x:clip}
 .stop{height:150vh;height:150svh}
 .stop>div{height:100vh;height:100svh;display:flex;align-items:flex-end;padding:0 66px 5vh 16px}
 .say{width:min(430px,100%);background:#2b0d33e8;border-radius:20px;padding:18px 20px;pointer-events:auto}
@@ -38,8 +43,25 @@ button{font:inherit;cursor:pointer}
 h2{word-break:keep-all;overflow-wrap:anywhere}.say h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:4px 0 10px}
 .say p{margin:0;font-size:15px;line-height:1.7}
 .say p+p{margin-top:8px}
+.say{position:relative}
+.stamp{position:absolute;right:-14px;top:-44px;width:92px;height:92px;border-radius:50%;border:3px double currentColor;background:#fffaf0;color:var(--pink);display:grid;place-content:center;text-align:center;font-size:13px;font-weight:900;line-height:1.3;rotate:-12deg;opacity:0;scale:2.4;transition:opacity .2s .25s,scale .32s .25s cubic-bezier(.3,1.5,.5,1)}
+.stamp span{display:block;font:400 19px/1.1 "Dela Gothic One",sans-serif}
+.stop:nth-child(3n) .stamp{color:var(--teal);rotate:9deg}.stop:nth-child(3n+1) .stamp{color:#3b2c9a;rotate:-7deg}
+.here .stamp{opacity:1;scale:1}
+.say.pass{background:#fffaf0;color:var(--plum);padding:0;overflow:hidden}
+.pass>b{background:var(--pink);color:#fff;padding:10px 20px}
+.pass>div{padding:14px 20px 16px}
+.route{display:flex;align-items:center;gap:12px;font:400 clamp(34px,5vw,48px)/1 "Dela Gothic One",sans-serif}
+.route i{flex:1;height:0;border-top:4px dotted var(--pink)}
+.pass dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px 8px;margin:10px 0 12px;padding-bottom:12px;border-bottom:2px dashed #2b0d3344;font-weight:900;font-size:14px;line-height:1.45;white-space:nowrap}
+.pass dt{grid-row:1;font-size:13px;font-weight:700}.pass dd{margin:0}
+.pass h1{word-break:keep-all;font-size:clamp(25px,3.6vw,36px)}
+.flat .stamp{display:none}
+@media(max-width:380px){.pass dl{font-size:13px;gap:4px 6px}.pass>div{padding-inline:14px}.pass>b{padding-inline:14px}}
+@media(max-height:480px){#days{top:auto;bottom:4px;transform:none}#days a{height:6.6vh}.stop>div{align-items:flex-end;padding-bottom:10px}.say,.say.pass>div{padding:10px 16px}.say{width:min(360px,100%)}.pass dl,.stamp{display:none}.route{font-size:26px}.say h1,.say h2{font-size:22px}.say p{font-size:14px;line-height:1.55}.btns{top:16px;right:16px;left:auto}}
+@media(prefers-reduced-motion:reduce){.stamp{transition:none}#auto{display:none}}
 @media(min-width:800px){.stop>div{align-items:center;padding-left:5vw}.say{padding:26px 28px}}
-.flat #stage{height:60vh;position:relative}.flat .stops{margin-top:0}.flat .stop,.flat .stop>div{height:auto}.flat .stop>div{padding:10px 16px}.flat #days,.flat #fly{display:none}
+.flat .stops{margin-top:0}.flat .stop,.flat .stop>div{height:auto}.flat .stop>div{padding:10px 16px}
 
 /* しおり */
 nav{position:sticky;top:0;z-index:5;background:var(--plum);overflow-x:auto;scrollbar-width:none}
@@ -83,39 +105,54 @@ footer>*{max-width:1160px;margin-inline:auto}footer li{margin-bottom:4px}
   <div id="stage">
     <canvas id="c" aria-hidden="true"></canvas>
     <div id="days"></div>
-    <button id="fly" type="button">ランタンを飛ばす</button>
+    <div id="now" aria-live="off"></div>
+    <div class="btns"><button id="auto" type="button" aria-pressed="false">自動で旅する</button><button id="fly" type="button">ランタン</button></div>
   </div>
   <div class="stops">
-    <article class="stop" id="s0"><div><div class="say"><b id="count">2027年2月15日(月) 出発</b><h1>満月のタイへ</h1><p>さぁや、あおい、さやねえ、ぶるの4人で、2/15(月)〜22(月)。フルムーンパーティー組は24(水)まで。</p><p>スクロールで旅が進みます。景色をタップするとランタンが飛びます。</p></div></div></article>
-    <article class="stop" id="s1"><div><div class="say"><b>2/16(火) 朝</b><h2>渡し船で、<wbr>川辺の寺院へ</h2><p>王宮とワット・ポーを涼しいうちに。対岸のワット・アルンでは、タイ衣装を借りて写真も。</p></div></div></article>
-    <article class="stop" id="s2"><div><div class="say"><b>2/16(火) 夜</b><h2>ヤワラートで食べ歩き</h2><p>中華街の屋台をはしご。海鮮、麺、最後に甘いもの。</p></div></div></article>
-    <article class="stop" id="s3"><div><div class="say"><b>2/17(水)〜19(金)</b><h2>水上マーケットと<wbr>街あそび</h2><p>1日は郊外の市場へ。あとの2日はカフェ、料理教室、スパ、路地のアート、ムエタイから気分で。</p></div></div></article>
-    <article class="stop" id="s4"><div><div class="say"><b>2/20(土)</b><h2>週末市場と<wbr>川の夜景</h2><p>昼は土日が本番のチャトゥチャック市場。夜は4人そろっての乾杯。翌日は酒類の販売が原則禁止です。</p></div></div></article>
-    <article class="stop" id="s5"><div><div class="say"><b>2/21(日) 昼</b><h2>列車でアユタヤ</h2><p>9:05の列車で約75分。れんがの仏塔が並ぶ古都を、トゥクトゥクでまわります。</p></div></div></article>
-    <article class="stop" id="s6"><div><div class="say"><b>2/21(日) 夜</b><h2>満月の夜、<wbr>ろうそくの行列</h2><p>万仏節の夜。ろうそくを手に本堂を3周する「ウィアンティアン」を見て、4人の旅をしめくくります。</p></div></div></article>
-    <article class="stop" id="s7"><div><div class="say"><b>2/22(月) 夜</b><h2>行ける人は、<wbr>フルムーンパーティー</h2><p>バンコクからサムイ島、船でパンガン島へ。満月の祝日を避けて、翌22日の開催です。ぶるは行く気、ほかの参加者は募集中。</p></div></div></article>
-    <article class="stop" id="s8"><div><div class="say"><b>2/22(月)、または2/24(水)</b><h2>おかえり、日本</h2><p>帰国組は22日の夕方に羽田着。パーティー組は23日の深夜便で、24日の早朝に着きます。</p></div></div></article>
+    <article class="stop" id="s0" data-by="羽田を離陸"><div><div class="say pass"><b id="count">2027年2月15日(月) 出発</b><div><div class="route" role="img" aria-label="東京からバンコクへ">HND<i></i>BKK</div><dl><dt>乗客</dt><dd>さぁや、あおい<br>さやねえ、ぶる</dd><dt>行き</dt><dd>2/15(月)</dd><dt>帰り</dt><dd>2/22(月)<br>一部は24(水)</dd></dl><h1>昼は仕事、<wbr>夜はバンコク</h1><p>スクロールで離陸。景色をタップするとランタンが飛びます。</p></div></div></div></article>
+    <article class="stop" id="s1" data-by="空の上"><div><div class="say"><div class="stamp" aria-hidden="true">機内<span>2/15</span></div><b>2/15(月) 夕方</b><h2>4,600km、<wbr>空を越える</h2><p>羽田から直行便でおよそ7時間。時計を2時間戻したら、もう旅の時間です。</p></div></div></article>
+    <article class="stop" id="s2" data-by="タクシー"><div><div class="say"><div class="stamp" aria-hidden="true">入国<span>2/15</span></div><b>2/15(月) 夜</b><h2>高速の先に、<wbr>バンコクの灯り</h2><p>空港でSIMと両替をすませて市内へ。荷物を置いたら、夕食とマッサージだけで早寝。</p></div></div></article>
+    <article class="stop" id="s3" data-by="ワーケーション"><div><div class="say"><div class="stamp" aria-hidden="true">仕事<span>2/16</span></div><b>2/16(火)〜19(金) 昼</b><h2>朝8時に始めて、<wbr>17時に解放</h2><p>タイの8時は日本の10時。日本の10時〜19時で働いても、こちらはまだ夕方です。17時にパソコンを閉じたら、夜の街へ。</p></div></div></article>
+    <article class="stop" id="s4" data-by="トゥクトゥク"><div><div class="say"><div class="stamp" aria-hidden="true">中華街<span>2/16</span></div><b>2/16(火) 夜</b><h2>風を切って<wbr>ヤワラートへ</h2><p>中華街の屋台をはしご。海鮮、麺、最後に甘いもの。翌日も仕事なので、22時には切り上げ。</p></div></div></article>
+    <article class="stop" id="s5" data-by="キャバレーショー"><div><div class="say"><div class="stamp" aria-hidden="true">ショー<span>2/17</span></div><b>2/17(水) 夜</b><h2>幕が上がる、<wbr>ニューハーフショー</h2><p>川沿いのアジアティークで「カリプソ・キャバレー」。羽根とスパンコールの舞台を、できるだけ前の席で。</p></div></div></article>
+    <article class="stop" id="s6" data-by="ロングテールボート"><div><div class="say"><div class="stamp" aria-hidden="true">暁の寺<span>2/20</span></div><b>2/20(土) 朝</b><h2>休みの日は、<wbr>船で寺院へ</h2><p>王宮とワット・ポーを涼しいうちに。川を渡って、対岸のワット・アルンへ。</p></div></div></article>
+    <article class="stop" id="s7" data-by="水上マーケット"><div><div class="say"><div class="stamp" aria-hidden="true">水上市場<span>2/20</span></div><b>2/20(土) 昼</b><h2>タリンチャンで<wbr>船の上の昼ごはん</h2><p>バンコク市内にある週末だけの水上市場。焼きたての魚と果物で昼食。夜は川沿いで、4人そろって乾杯。</p></div></div></article>
+    <article class="stop" id="s8" data-by="在来線"><div><div class="say"><div class="stamp" aria-hidden="true">古都<span>2/21</span></div><b>2/21(日) 昼</b><h2>列車に揺られて<wbr>アユタヤ</h2><p>9:05の列車で約75分。れんがの仏塔が並ぶ古都を、トゥクトゥクでまわります。</p></div></div></article>
+    <article class="stop" id="s9" data-by="徒歩"><div><div class="say"><div class="stamp" aria-hidden="true">満月<span>2/21</span></div><b>2/21(日) 夜</b><h2>満月の夜、<wbr>ろうそくの行列</h2><p>万仏節の夜。ろうそくを手に本堂を3周する「ウィアンティアン」で、4人の旅をしめくくります。</p></div></div></article>
+    <article class="stop" id="s10" data-by="スピードボート"><div><div class="say"><div class="stamp" aria-hidden="true">満月島<span>2/22</span></div><b>2/22(月) 夜</b><h2>島へ渡って、<wbr>フルムーンパーティー</h2><p>行ける人は、飛行機と船でパンガン島へ。満月の祝日を避けて22日の開催です。ぶるは行く気、ほかの参加者は募集中。</p></div></div></article>
+    <article class="stop" id="s11" data-by="飛行機"><div><div class="say"><div class="stamp" aria-hidden="true">帰国<span>2/24</span></div><b>2/22(月)、または2/24(水)</b><h2>おかえり、日本</h2><p>帰国組は22日の夕方に羽田着。パーティー組は23日の深夜便で、24日の早朝に着きます。</p></div></div></article>
   </div>
 </section>
 
-<nav aria-label="しおりの目次"><div><a href="#plan">日程</a><a href="#party">パーティー</a><a href="#flight">フライト</a><a href="#stay">宿</a><a href="#money">予算</a><a href="#todo">ToDo</a><a href="#pack">持ち物</a><a href="#info">現地情報</a><a href="#trip">3Dへ</a></div></nav>
+<nav aria-label="しおりの目次"><div><a href="#plan">日程</a><a href="#work">仕事</a><a href="#party">パーティー</a><a href="#flight">フライト</a><a href="#stay">宿</a><a href="#money">予算</a><a href="#todo">ToDo</a><a href="#pack">持ち物</a><a href="#info">現地情報</a><a href="#trip">3Dへ</a></div></nav>
 
 <section class="band plum">
-  <h2>4人で8日間、<wbr>うち一部は満月の島へ</h2>
-  <p>これは計画案です。日付、メンバー、バンコク滞在は決定。中身は提案です。航空券も宿もまだ予約していません。</p>
+  <h2>昼は働いて、<wbr>夜と週末は遊ぶ</h2>
+  <p>これは計画案です。日付、メンバー、バンコク滞在、ワーケーションの形は決定。中身は提案です。航空券も宿もまだ予約していません。</p>
   <div class="facts">
-    <div><strong>2/15 → 2/22</strong>全員。平日の休みは6日分（15〜19日、22日）</div>
+    <div><strong>2/15 → 2/22</strong>全員。休みは移動日の2日分（15日、22日）だけ</div>
     <div><strong>〜2/24 早朝</strong>パーティー組。23日は祝日、24日は朝着でそのまま出勤か休み</div>
-    <div><strong>1人 約17〜36万円</strong>パーティー組は、さらに約6〜10万円</div>
+    <div><strong>仕事は8:00〜17:00</strong>2/16(火)〜19(金)。日本時間の10:00〜19:00にあたります</div>
+    <div><strong>1人 約18〜39万円</strong>パーティー組は、さらに約6〜10万円</div>
     <div><strong>さぁや、あおい、さやねえ、ぶる</strong>4人。部屋は3人用と1人用の2つ</div>
   </div>
 </section>
 
 <section class="band" id="plan">
   <h2>日程</h2>
-  <p>時刻は目安です。夜の予定は1日1つまでにして、余白を残しています。</p>
+  <p>時刻はタイ時間の目安です。仕事のある日の遊びは夜に1つだけ。翌朝8時に働ける時間に帰ります。</p>
   <div id="sched"></div>
   <div class="warn"><h3>2/21(日)は、お酒を買えない・出せない店が大半です</h3><p>万仏節は全国で酒類の販売が原則禁止です。ホテル、国際空港、許可を受けた一部の店は例外とされますが、店ごとに確認が要ります。2/22(月)は振替休日で、禁止の対象は宗教日当日だけという情報です。</p></div>
+</section>
+
+<section class="band white" id="work">
+  <h2>仕事と遊びを<wbr>両立させるために</h2>
+  <div class="cols">
+    <div><h3>時差は2時間、タイが遅い</h3><ul><li>日本10:00〜19:00 ＝ タイ8:00〜17:00</li><li>日本9:00の朝会に出るなら、タイは7:00開始</li><li>17:00に終われば、19時台のショーやムエタイに間に合います</li></ul></div>
+    <div><h3>働く場所</h3><ul><li>基本は宿。机が2つ以上、回線の速さ、通話できる静けさを口コミで確認</li><li>予備はアソークのRegus（サームミットタワー）など。1日850バーツからの掲載がありました</li><li>初日の朝は回線トラブルに備えて、重い会議を入れない</li></ul></div>
+    <div><h3>会社に先に聞くこと</h3><ul><li>海外で働いてよいか、申請は要るか</li><li>PCの持ち出しとVPN、情報の扱い</li><li>労災、保険、税の扱い</li></ul></div>
+  </div>
+  <div class="warn"><h3>ビザなし滞在でのリモートワークは、グレーゾーンとされています</h3><p>日本の会社の仕事をタイで行う場合、専用の「DTVビザ」という制度があります。観光向けのビザなし滞在で働くことは「明確な違法ではないが推奨しない」という解説があり、公式の見解は確認できていません。航空券を取る前に、会社とタイ大使館に確かめてください。</p></div>
 </section>
 
 <section class="band plum" id="party">
@@ -133,10 +170,10 @@ footer>*{max-width:1160px;margin-inline:auto}footer li{margin-bottom:4px}
 <section class="band white">
   <h2>前回のマレーシア旅から<wbr>変えたこと</h2>
   <div class="cols">
-    <div><h3>詰めこみすぎない</h3><p>前回は昼食に2時間、夜は2:30まで。実際の過ごし方に合わせて、夜の予定は1日1つにしました。</p></div>
+    <div><h3>詰めこみすぎない</h3><p>前回は昼食に2時間、夜は2:30まで。今回は翌朝に仕事があるので、平日の夜は予定を1つにして早めに帰ります。</p></div>
     <div><h3>宿を動かさない</h3><p>前回はペナンからKLへの移動に1日使いました。今回は7泊とも同じ宿で、遠出は日帰りだけです。</p></div>
     <div><h3>東京〜バンコクは直行便</h3><p>前回は乗り継ぎ85分で、公表の最低時間を下回っていました。今回は直行便なので、この心配がありません。</p></div>
-    <div><h3>混む週末に備える</h3><p>21日は行列の日。市場や街歩きは平日に分けたので、満月の週末に予定が重なりません。</p></div>
+    <div><h3>遠出は週末にまとめる</h3><p>平日は夜だけで楽しめる場所を選び、昼の観光は土日に寄せました。21日は行列の日なので、列車は早めに並びます。</p></div>
   </div>
 </section>
 
@@ -154,19 +191,19 @@ footer>*{max-width:1160px;margin-inline:auto}footer li{margin-bottom:4px}
 
 <section class="band" id="stay">
   <h2>宿はアソークに7連泊、<wbr>部屋は2つ</h2>
-  <p>BTSとMRTが交わるアソーク／スクンビット駅の近くを、3人部屋と1人部屋で。荷物を広げたまま過ごせます。</p>
+  <p>BTSとMRTが交わるアソーク／スクンビット駅の近くを、3人部屋と1人部屋で。4人が同時に仕事をしても困らない広さを優先します。</p>
   <div class="cols">
-    <div><h3>MRT1本で行ける場所</h3><ul><li>王宮、ワット・ポー：サナームチャイ駅</li><li>ヤワラート、タラートノイ：ワット・マンコン駅</li><li>週末市場：カムペーンペット駅</li><li>アユタヤ行きの列車：バンスー駅</li></ul></div>
-    <div><h3>選ぶときの条件</h3><ul><li>2/15〜2/22の7泊、無料キャンセル付き</li><li>洗濯機つきのサービスアパートなら、服が半分で済む</li><li>プールがあれば、暑い午後の休憩に</li><li>パーティー組の荷物を23日まで預けられる</li></ul></div>
+    <div><h3>MRT1本で行ける場所</h3><ul><li>王宮、ワット・ポー：サナームチャイ駅</li><li>ヤワラート、タラートノイ：ワット・マンコン駅</li><li>ムエタイ（ラチャダムヌン）：サムヨート駅からタクシー</li><li>アユタヤ行きの列車：バンスー駅</li></ul></div>
+    <div><h3>選ぶときの条件</h3><ul><li>2/15〜2/22の7泊、無料キャンセル付き</li><li>洗濯機つきのサービスアパートなら、服が半分で済む</li><li>仕事用の机と椅子、有線か速いWi-Fi、共用の作業スペース</li><li>パーティー組の荷物を23日まで預けられる</li></ul></div>
     <div><h3>2/22〜23 パンガン島（パーティー組）</h3><p>会場のハードリン周辺で1泊。朝まで遊ぶとしても、荷物と仮眠のために取ります。最低泊数の条件があれば、サムイ島の宿に切り替え。</p></div>
   </div>
 </section>
 
 <section class="band plum" id="money">
-  <h2>1人あたり約17〜36万円</h2>
+  <h2>1人あたり約18〜39万円</h2>
   <p>濃い色が下限、薄い色が上限です。航空券は検索で見えた2月の価格帯（LCCなどで6〜7万円台、大手は16万円前後の例）から。それ以外は、現地価格からのおおまかな見積もりです。</p>
   <div id="bars"></div>
-  <p class="small" style="margin-top:16px">1バーツ＝約4.8円（2026年12月末は4.76円前後）。ざっくり「バーツ×5」で暗算できます。お土産は含みません。パーティー組の追加分は、サムイ島往復の航空券、船、島の1泊です。</p>
+  <p class="small" style="margin-top:16px">1バーツ＝約4.8円（2026年12月末は4.76円前後）。ざっくり「バーツ×5」で暗算できます。お土産は含みません。コワーキングは4日使った場合が上限です。パーティー組の追加分は、サムイ島往復の航空券、船、島の1泊です。</p>
 </section>
 
 <section class="band white" id="todo">
@@ -202,7 +239,9 @@ footer>*{max-width:1160px;margin-inline:auto}footer li{margin-bottom:4px}
     <li>アユタヤの列車：<a href="https://x.com/ThaiTrainGuide/status/2116132260403388638">Thai Train Guide</a>、<a href="https://www.visit-thailand.org/cities/31-ayutthaya/bangkok-to-ayutthaya-by-train">時刻と運賃</a></li>
     <li>寺院と行列：<a href="https://thebettervacation.com/bangkok-city/grand-palace-bangkok/">王宮</a>、<a href="https://www.thaizer.com/public-holiday-for-makha-bucha-day/">万仏節の過ごし方</a></li>
     <li>パーティー：<a href="https://kohphangan.app/full-moon-party">開催日と船</a>、<a href="https://phangan.me/calendar/2027">2027年の予定表</a>、<a href="https://fullmoonparty.net/blog/last-ferry-koh-samui-to-koh-phangan.html">夜の船</a>、<a href="https://www.worldnomads.com/travel-safety/thailand/full-moon-mayhem-surviving-the-party">安全の注意</a>、<a href="https://note.com/zono_navi/n/n58a7207d5221">共有された記事</a>（未読）</li>
-    <li>街あそび：<a href="https://thebettervacation.com/bangkok-city/maeklong-railway-market/">メークロン市場</a>、<a href="https://www.headout.com/city-tours/damnoen-saduak-floating-market-maeklong-railway-market-full-day-guided-tour-e-24145">市場ツアー</a>、<a href="https://www.timeout.com/bangkok/things-to-do/jodd-fairs">ジョッドフェア</a>、<a href="https://rajadamnern.com/tickets">ラチャダムヌン・スタジアム</a>　島の便：<a href="https://www.flightsfrom.com/USM-BKK">サムイ島の便数</a>　夜の便：<a href="https://ekitan.com/timetable/airplane/international/section/all/sf-city_BKK/st-air_HND">駅探</a></li>
+    <li>ショー：<a href="https://thailandlifetools.com/bangkok/shows/calypso-cabaret/">カリプソの時刻と席</a>、<a href="https://www.tripthaitour.com/blog/calypso-cabaret-show-bangkok">料金</a>（どちらも公式ではない案内サイト）</li>
+    <li>仕事：<a href="https://hiro12.net/nomad/thailand-remote-work-nomad-visa-vpn/">リモートワークの法的な注意</a>、<a href="https://dtvclub.com/ja/blog/dtv-visa">DTVビザ</a>、<a href="https://www.regus.com/en/th/8476">Regus アソーク</a></li>
+    <li>街あそび：<a href="https://thaiest.com/blog/taling-chan-floating-market">タリンチャン水上市場</a>、<a href="https://www.timeout.com/bangkok/things-to-do/jodd-fairs">ジョッドフェア</a>、<a href="https://rajadamnern.com/tickets">ラチャダムヌン・スタジアム</a>　島の便：<a href="https://www.flightsfrom.com/USM-BKK">サムイ島の便数</a>　夜の便：<a href="https://ekitan.com/timetable/airplane/international/section/all/sf-city_BKK/st-air_HND">駅探</a></li>
     <li>空気：<a href="https://www.nationthailand.com/thailand/bangkok/40062623">2026年2月のPM2.5</a>　為替：<a href="https://jpy-thb.com/">両替レート比較</a>　空港出国料：<a href="https://blog.wego.com/thailand-airport-departure-fee-to-increase/">Wego</a></li>
     <li>モバイルバッテリー：<a href="https://www.jal.co.jp/jp/ja/info/2026/other/260330/">JAL</a>　大使館：<a href="https://www.th.emb-japan.go.jp/itpr_en/embassy_index.html">在タイ日本国大使館</a></li>
   </ul>
@@ -215,27 +254,29 @@ const days = [
  ['2/15','月','東京からバンコクへ',[
   ['8:00','羽田空港に集合','10時台の直行便の場合。'],
   ['夕方','バンコクに到着','入国、SIM、両替。宿に荷物を置く。'],
-  ['20:00','夕食とマッサージ','宿の近くで軽めに。初日は早く寝る。']]],
- ['2/16','火','寺院めぐりと中華街',[
-  ['8:30','王宮とワット・プラケオ','開門と同時に。500バーツ。肩と膝の隠れる服で。'],
-  ['10:30','ワット・ポー → 渡し船 → ワット・アルン','寝釈迦仏を見て対岸へ。タイ衣装のレンタルは寺の周辺に多い。'],
-  ['13:00','昼食とカフェ、宿で休憩','いちばん暑い時間は屋内へ。'],
-  ['18:30','ヤワラートで食べ歩き','海鮮、麺、デザート。']]],
- ['2/17','水','水上マーケット日帰り',[
-  ['7:30','メークロン市場とダムヌンサドゥアック','線路ぎりぎりの市場を列車が通り抜ける。水上マーケットと合わせた現地ツアーが楽（1人900〜1,000バーツ前後から）。'],
-  ['15時ごろ','宿に戻ってプールか昼寝','早起きした分、ゆっくり。'],
-  ['19:00','ジョッドフェアでナイトマーケット','屋台と古着。移転が多いので、場所は公式SNSで確認。']]],
- ['2/18','木','カフェと料理教室とスパ',[
-  ['10:00','タイ料理教室、またはカフェめぐり','料理教室は市場の買い出しから始まるものも。カフェはアーリーかトンローへ。'],
-  ['15:00','スパ、ショッピング','サイアム周辺のモールなら涼しい。'],
-  ['18:00','ルーフトップバーで夕景','服装の決まりがある店が多い。サンダルと短パンは避ける。']]],
- ['2/19','金','路地のアートとムエタイ',[
-  ['10:00','タラートノイを散歩','古い倉庫街の壁画とカフェ。暑くなる前に。'],
-  ['午後','自由行動','買い足し、マッサージ、昼寝。4人別々でもOK。'],
-  ['19:00','ラチャダムヌン・スタジアムでムエタイ','金曜は19時開始という情報。対戦予定と料金は公式サイトで確認。']]],
- ['2/20','土','市場と夜景、4人で乾杯',[
-  ['10:00','チャトゥチャック・ウィークエンドマーケット','服、雑貨、お土産。暑くなる前に。'],
-  ['14:00','スパか、宿のプール','歩いた足を休める。'],
+  ['20:00','夕食とマッサージ','翌朝は8時から仕事。軽めにして早く寝る。']]],
+ ['2/16','火','仕事はじめと中華街',[
+  ['8:00〜17:00','仕事','宿で。昼休みは近くの食堂へ。'],
+  ['18:00','トゥクトゥクでヤワラートへ','海鮮、麺、デザート。宿からは遠いので、MRTで近くまで行き、最後だけトゥクトゥクに。'],
+  ['22:00','宿に戻る','']]],
+ ['2/17','水','ニューハーフショー',[
+  ['8:00〜17:00','仕事','17時ちょうどに閉じる日。会議は昼までに寄せる。'],
+  ['17:30','アジアティークへ','BTSでサパーンタクシンへ行き、川を船で。'],
+  ['19:15','カリプソ・キャバレー','2回公演で、もう1回は21:00という情報。仕事が延びたら遅い回に。900バーツ前後から。'],
+  ['20:45','川沿いで夕食','']]],
+ ['2/18','木','ルーフトップの夜',[
+  ['8:00〜17:00','仕事','気分を変えて、コワーキングに行く日にしても。'],
+  ['18:00','ルーフトップバーで夕景','服装の決まりがある店が多い。サンダルと短パンは避ける。'],
+  ['20:00','ナイトマーケットかマッサージ','ジョッドフェアは移転が多いので、場所は公式SNSで確認。']]],
+ ['2/19','金','仕事おさめとムエタイ',[
+  ['8:00〜17:00','仕事','ここまで終われば週末。'],
+  ['19:00','ラチャダムヌン・スタジアムでムエタイ','金曜は19時開始という情報。対戦予定と料金は公式サイトで確認。'],
+  ['22:00','夜ふかしするならこの日','翌朝の集合は少し遅くしても大丈夫。']]],
+ ['2/20','土','寺院と水上マーケット、4人で乾杯',[
+  ['8:30','王宮とワット・ポー','開門と同時に。肩と膝の隠れる服で。'],
+  ['11:00','船でワット・アルンへ','タイ衣装のレンタルは寺の周辺に多い。'],
+  ['13:00','タリンチャン水上マーケットで昼食','週末の8:00〜17:00ごろだけ。現金を用意。'],
+  ['15:30','宿のプールか昼寝',''],
   ['18:00','チャオプラヤー川の夕景と夕食','翌0時から酒類の販売が止まるので、乾杯はこの夜に。']]],
  ['2/21','日・万仏節','アユタヤと満月の行列',[
   ['9:05','列車でアユタヤへ','約75分、50バーツ前後。切符は駅の窓口だけ。祝日なので8:30には駅へ。'],
@@ -251,19 +292,20 @@ const days = [
   ['朝〜昼','船でサムイ島、飛行機でバンコクへ','15時ごろまでにバンコクへ戻る。空港近くでシャワーと休憩。'],
   ['21:35〜23:15','バンコクを出発','機内で寝る。']]],
  ['2/24','水','パーティー組：帰国',[['5:45〜6:55','羽田に到着','出勤するなら午後からが安全。']]]];
-put('#sched', days.map(([d,w,t,e]) => `<section class="day"><header><strong>${d}</strong><span>${w}　${t}</span></header><div>${e.map(([h,a,b]) => `<div class="ev"><time>${h}</time><div><h3 style="margin:0;font-size:17px">${a}</h3><p>${b}</p></div></div>`).join('')}</div></section>`).join(''));
+put('#sched', days.map(([d,w,t,e]) => `<section class="day"><header><strong>${d}</strong><span>${w}　${t}</span></header><div>${e.map(([h,a,b]) => `<div class="ev"><time>${h}</time><div><h3 style="margin:0;font-size:17px">${a}</h3>${b && `<p>${b}</p>`}</div></div>`).join('')}</div></section>`).join(''));
 
-const cost = [['東京〜バンコク',7,16],['宿 7泊',5,11],['食費',3,5],['交通・観光',2,4],['パーティー組の追加',5.5,10]];
+const cost = [['東京〜バンコク',7,16],['宿 7泊',5,11],['食費',3,5],['観光・ショー・交通',2.5,5.5],['コワーキング',0,1.6],['パーティー組の追加',5.5,10]];
 put('#bars', cost.map(([n,a,b]) => `<div class="bar"><span>${n}</span><div><i style="--hi:${b/16*100}%;--lo:${a/b*100}%"></i></div><span>${a}〜${b}万円</span></div>`).join(''));
 
 const lists = { '#todos': [
- ['1月中旬まで',['フルムーンパーティーに行く人を決める','17〜19日にやりたいことを4人で出し合う','休みを取る（15〜19日、22日。パーティー組は24日も検討）','国際線を予約。帰国組は2/22、パーティー組は2/23発','パーティー組：サムイ島往復の航空券を予約','宿を無料キャンセル付きで予約。島の宿が最優先','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
- ['2月上旬まで',['海外旅行保険（飲酒時やけがの補償条件も確認）','水上マーケットのツアー、料理教室、ムエタイを予約','パーティー組：往復の船を予約','eSIMかローミングを決める','配車アプリを入れ、カードとSMS認証を済ませる','外務省「たびレジ」に登録']],
+ ['1月中旬まで',['フルムーンパーティーに行く人を決める','会社に海外での勤務を確認し、必要なら申請','タイ大使館に、ビザなし滞在でのリモートワークの扱いを確認','休みを取る（15日、22日。パーティー組は24日も検討）','国際線を予約。帰国組は2/22、パーティー組は2/23発','パーティー組：サムイ島往復の航空券を予約','宿を無料キャンセル付きで予約。島の宿が最優先','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
+ ['2月上旬まで',['海外旅行保険（飲酒時やけがの補償条件も確認）','カリプソ・キャバレーを予約（公演時刻も公式で確認）','ムエタイを予約','宿の回線と机を確認。予備のコワーキングも決める','16〜19日の会議を、タイ時間17時までに終わるよう調整','パーティー組：往復の船を予約','eSIMかローミングを決める','配車アプリを入れ、カードとSMS認証を済ませる','外務省「たびレジ」に登録']],
  ['出発直前',['2/13に：TDACを提出（到着日 2/15）','パーティーの開催日と船の時刻を再確認','アユタヤの列車時刻を確認（タイ国鉄 1690）','行列を見る寺の開始時刻を確認','PM2.5と海外安全情報を確認','オンラインチェックイン']]
 ], '#packs': [
  ['忘れたら困るもの',['パスポートとコピー','クレジットカード2枚以上、現金','スマホと充電器','常備薬、整腸剤','モバイルバッテリー。1人2個まで、機内持ち込みのみ。機内での使用は不可（容量の上限は航空会社で確認）']],
+ ['仕事道具',['PC、充電器、マウス','ヘッドセット（4人同時の通話に備える）','VPNと2段階認証を、出発前に海外回線で使えるか確認','スマホのテザリング（宿の回線が落ちたとき用）','電源タップ（海外電圧240V対応のもの）']],
  ['服',['トップス5〜6枚、下着と靴下（宿の近くで一度洗濯）','水着とサンダル。ルーフトップバー用のきれいめな服を1組','長ズボンか長いスカート（寺院用）','薄手の長袖（冷房、日よけ）','脱ぎやすい靴とサンダル','羽田用の上着。2月の東京は冬']],
- ['タイの2月に',['PM2.5対応マスク（N95、KF94など）','日焼け止め、帽子、サングラス','虫よけ、かゆみ止め','ウェットティッシュ、ポケットティッシュ','変換プラグ。日本のA型が挿さる所が多いが、念のため','酔い止め（市場へのバンと島の船）','防水ポーチ、速乾タオル']],
+ ['タイの2月に',['PM2.5対応マスク（N95、KF94など）','日焼け止め、帽子、サングラス','虫よけ、かゆみ止め','ウェットティッシュ、ポケットティッシュ','変換プラグ。日本のA型が挿さる所が多いが、念のため','酔い止め（島の船）','防水ポーチ、速乾タオル']],
  ['パーティー組',['蛍光色の服、汚れてもいい靴','身につけられる小さなポーチ','現金は少額で（入場料と船）','1泊分だけの小さなバッグ','耳栓、上着']]
 ]};
 let st = {}; try { st = JSON.parse(localStorage.getItem('thai2027.checks2')) || {}; } catch (e) {}
@@ -271,12 +313,15 @@ for (const id in lists) put(id, lists[id].map(([t,a],i) => `<div><h3>${t}</h3>${
 document.addEventListener('change', e => { if (e.target.type !== 'checkbox') return; st[e.target.id] = e.target.checked; try { localStorage.setItem('thai2027.checks2', JSON.stringify(st)); } catch (x) {} });
 
 const left = Math.ceil((new Date('2027-02-15T08:00:00+09:00') - Date.now()) / 864e5);
-if (left > 0) $('#count').textContent = `2027年2月15日(月) 出発まで あと${left}日`;
-const names = ['出発','寺院の朝','ヤワラート','水上マーケット','市場と夜景','アユタヤ','満月の行列','フルムーンパーティー','帰国'];
+if (left > 0) $('#count').textContent = `2/15(月) 出発まで あと${left}日`;
+const names = ['羽田を離陸','空の旅','バンコク到着','ワーケーション','ヤワラート','キャバレーショー','ワット・アルン','水上マーケット','アユタヤ','満月の行列','フルムーンパーティー','帰国'];
 put('#days', names.map((n,i) => `<a href="#s${i}" aria-label="${n}へ" title="${n}"></a>`).join(''));
 }
 </script>
 <script src="vendor/three.min.js"></script>
+<script src="vendor/land.js"></script>
+<script src="kit.js"></script>
+<script src="scenes.js"></script>
 <script src="world.js"></script>
 <script>
 {
@@ -287,7 +332,18 @@ let world = null;
 try { world = createWorld(canvas, { still }); } catch (e) { console.warn('3D を表示できません', e); trip.classList.add('flat'); stage.style.display = 'none'; }
 if (world) {
   window.world = world;
-  const onScroll = () => { const p = (scrollY - trip.offsetTop) / stops[0].offsetHeight; world.go(p); const n = Math.min(8, Math.max(0, Math.round(p))); dots.forEach((d, i) => { d.classList.toggle('on', i === n); i === n ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); }); };
+  const now = document.getElementById('now'), auto = document.getElementById('auto'), N = stops.length - 1; let at0 = -1;
+  const onScroll = () => {
+    const p = (scrollY - trip.offsetTop) / (stops[0].offsetHeight || 1), n = Math.min(N, Math.max(0, Math.round(p))); world.go(p); if (n === at0) return; at0 = n;
+    dots.forEach((d, i) => { d.classList.toggle('on', i === n); d.classList.toggle('done', i < n); i === n ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); });
+    stops.forEach((s, i) => s.classList.toggle('here', i === n)); now.textContent = `${n + 1}/${N + 1}　${stops[n].dataset.by}`;
+  };
+  // 自動再生: 1場面およそ9秒。操作したら止まる
+  let play = 0, y = 0, prev = 0;
+  const stop = () => { if (!play) return; cancelAnimationFrame(play); play = 0; auto.setAttribute('aria-pressed', 'false'); auto.textContent = '自動で旅する'; };
+  const step = ms => { const end = trip.offsetTop + stops[0].offsetHeight * N; y = Math.min(end, y + Math.max(0, Math.min(60, ms - prev)) / 9000 * stops[0].offsetHeight); prev = ms; scrollTo({ top: y, behavior: 'instant' }); if (y >= end) return stop(); play = requestAnimationFrame(step); };
+  auto.addEventListener('click', () => { if (play) return stop(); y = scrollY >= trip.offsetTop + stops[0].offsetHeight * (N - .1) ? trip.offsetTop : scrollY; prev = performance.now(); auto.setAttribute('aria-pressed', 'true'); auto.textContent = '止める'; play = requestAnimationFrame(step); });
+  ['wheel', 'touchmove', 'keydown'].forEach(e => addEventListener(e, x => { if (e !== 'keydown' || x.target !== auto) stop(); }, { passive: true })); document.getElementById('days').addEventListener('click', stop);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const sizer = new ResizeObserver(() => { world.size(); onScroll(); }); sizer.observe(stage);
   let seen = true; const run = () => world.run(seen && !document.hidden);
@@ -295,7 +351,7 @@ if (world) {
   document.addEventListener('visibilitychange', run); run();
   const at = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2]; };
   trip.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') world.look(...at(e)); });
-  trip.addEventListener('click', e => { if (!e.target.closest('a,button,.say')) world.lantern(...at(e)); });
+  trip.addEventListener('click', e => { if (!e.target.closest('a,button,.say,#now')) world.lantern(...at(e)); });
   document.getElementById('fly').addEventListener('click', () => { for (let i = 0; i < 7; i++) setTimeout(() => world.lantern(Math.random() * 1.5 - .6, Math.random() * .9 - .5), i * 130); });
 }
 }

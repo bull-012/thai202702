@@ -1,6 +1,6 @@
-/* タイ旅 2027 の3D世界。7つの場面を z 方向に並べ、スクロール量 p (0〜6) でカメラを飛ばす。 */
+/* タイ旅 2027 の3D世界。9つの場面を z 方向に並べ、スクロール量 p (0〜8) でカメラを飛ばす。 */
 window.createWorld = function (canvas, opts) {
-  const T = window.THREE, GAP = 260, still = !!opts.still;
+  const T = window.THREE, GAP = 260, END = 8, still = !!opts.still;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
   const scene = new T.Scene();
@@ -67,7 +67,7 @@ window.createWorld = function (canvas, opts) {
     const fin = new T.Shape(); fin.moveTo(0, 0); fin.lineTo(3.6, 0); fin.lineTo(4.4, 4); fin.lineTo(3, 4); fin.closePath();
     const f = add(g, new T.ExtrudeGeometry(fin, { depth: .25, bevelEnabled: false }), M(0xff5c8a), .12, 1, 5); f.rotation.y = -Math.PI / 2;
     const win = []; for (let i = 0; i < 16; i++) [1, -1].forEach(s => win.push({ x: s * 1.46, y: .35, z: -6.5 + i * .85 }));
-    inst(g, box(.14, .42, .34), M(0xffd36b, 1), win);
+    inst(g, box(.14, .42, .34), M(0xffd36b, 1), win); g.userData.plane = true;
     return g;
   }
   function prang(h) { // ワット・アルンの仏塔
@@ -159,8 +159,8 @@ window.createWorld = function (canvas, opts) {
     updates.push(t => { m.position.z = ((t * speed) % 60) - 30; }); return m;
   }
 
-  // ---------- 7つの場面 ----------
-  const G = Array.from({ length: 7 }, (_, i) => { const g = new T.Group(); g.position.z = -i * GAP; scene.add(g); return g; });
+  // ---------- 9つの場面 ----------
+  const G = Array.from({ length: END + 1 }, (_, i) => { const g = new T.Group(); g.position.z = -i * GAP; scene.add(g); return g; });
 
   { // 0 羽田発・深夜の雲の上
     const g = G[0], p = plane(); g.add(p); clouds(g, 34, 130, -34, -14, 14);
@@ -189,8 +189,8 @@ window.createWorld = function (canvas, opts) {
     const ts = [0xff3d6e, 0x1f6fd6, 0x19a89a, 0xff7a1c].map((c, i) => { const k = tuktuk(c); g.add(k); return [k, i % 2 ? 3 : -3, i * 31, i % 2 ? 1 : -1]; });
     updates.push(t => ts.forEach(([k, x, o, d]) => { const u = (t * 11 + o) % 124; k.position.set(x + Math.sin(t + o) * .5, Math.abs(Math.sin(t * 9 + o)) * .06, d > 0 ? 34 - u : -90 + u); k.rotation.y = d > 0 ? 0 : Math.PI; k.userData.w.forEach(q => q.rotation.x = -t * 20); }));
   }
-  { // 3 アユタヤの昼
-    const g = G[3]; ground(g, 0xa9b84e);
+  { // 5 アユタヤの昼
+    const g = G[5]; ground(g, 0xa9b84e);
     [[0, -40, 40], [-25, -44, 34], [25, -36, 34]].forEach((q, i) => { const c = chedi(q[2], [0xd99668, 0xcc8257, 0xe0a67a][i]); c.position.set(q[0], 0, q[1]); g.add(c); });
     add(g, box(92, 2.4, 30), M(0xb5623f), 0, .6, -42);
     const br = []; for (let i = 0; i < 90; i++) { const s = rnd(1, 3.6); br.push({ x: rnd(-60, 60), y: s * .35, z: rnd(-26, 6) - 6, sx: s, sy: s * .8, sz: s, r: rnd(3), c: [0xb5623f, 0xcc7b50, 0x99502f][i % 3] }); }
@@ -201,18 +201,18 @@ window.createWorld = function (canvas, opts) {
     updates.push(t => es.forEach((e, i) => { const u = ((t * 1.6 + 22 - i * 8.5) % 70 + 70) % 70 - 35; e.position.set(u, 0, 0); e.rotation.y = -Math.PI / 2; e.userData.legs.forEach((l, j) => l.rotation.x = Math.sin(t * 2.6 + (j % 3 ? Math.PI : 0) + i) * .28); e.userData.trunk.rotation.z = Math.sin(t * 1.3 + i) * .06; }));
     clouds(g, 9, 120, 52, 70, 1.5);
   }
-  { // 4 満月の万仏節。ろうそくを手に本堂を3周する「ウィアンティアン」
-    const g = G[4]; ground(g, 0x3c2447); add(g, new T.CircleGeometry(46, 48), M(0x80566e), 0, .1, -20).rotation.x = -Math.PI / 2;
+  { // 6 満月の万仏節。ろうそくを手に本堂を3周する「ウィアンティアン」
+    const g = G[6]; ground(g, 0x3c2447); add(g, new T.CircleGeometry(46, 48), M(0x80566e), 0, .1, -20).rotation.x = -Math.PI / 2;
     const tp = temple(17, 27, 0xd8452b, 0x1c8f6b); tp.position.set(0, 0, -20); g.add(tp);
     [-36, 36].forEach(x => { const c = new T.Group(); add(c, lathe([[9, 0], [9, 2], [7, 2.2], [6.6, 6], [5, 11], [3, 14], [2.4, 15], [2, 19], [1, 24], [0, 32]], 18), GOLD); c.position.set(x, 0, -48); g.add(c); });
     const N = 190, arr = new Float32Array(N * 3), fl = points(g, arr, 0xffb347, 2.3), A = fl.geometry.attributes.position;
     const people = inst(g, new T.CapsuleGeometry(.36, 1.1, 3, 7), new T.MeshStandardMaterial({ emissive: 0x7a3a18, emissiveIntensity: .6 }), Array.from({ length: N }, (_, i) => ({ x: 0, y: 0, z: 0, c: i % 5 ? 0xfff3e0 : 0xff8a1c }))), o = new T.Object3D();
     const ph = Array.from({ length: N }, (_, i) => [i / N * 6.283 + rnd(-.03, .03), (i % 3) * 2.2 + rnd(.8), rnd(6)]);
-    updates.push((t, a) => { if (a !== 4) return; ph.forEach(([q, r, k], i) => { const th = q + t * .05, x = Math.cos(th) * (21 + r), z = -20 + Math.sin(th) * (27 + r); o.position.set(x, .95 + Math.abs(Math.sin(t * 3 + k)) * .1, z); o.rotation.y = -th; o.updateMatrix(); people.setMatrixAt(i, o.matrix); A.setXYZ(i, x * 1.01, 2.1 + Math.sin(t * 7 + k) * .05, z + .5); }); people.instanceMatrix.needsUpdate = true; A.needsUpdate = true; });
+    updates.push((t, a) => { if (a !== 6) return; ph.forEach(([q, r, k], i) => { const th = q + t * .05, x = Math.cos(th) * (21 + r), z = -20 + Math.sin(th) * (27 + r); o.position.set(x, .95 + Math.abs(Math.sin(t * 3 + k)) * .1, z); o.rotation.y = -th; o.updateMatrix(); people.setMatrixAt(i, o.matrix); A.setXYZ(i, x * 1.01, 2.1 + Math.sin(t * 7 + k) * .05, z + .5); }); people.instanceMatrix.needsUpdate = true; A.needsUpdate = true; });
     const sp = []; for (let i = 0; i < 18; i++) sp.push([(i % 2 ? 1 : -1) * rnd(50, 110), rnd(-90, 10), rnd(9, 15)]); palms(g, sp);
   }
-  { // 5 夕暮れの摩天楼とチャオプラヤー
-    const g = G[5]; ground(g, 0x3a2350); add(g, box(460, .6, 54), new T.MeshStandardMaterial({ color: 0xd0587a, metalness: .4, roughness: .25 }), 0, .2, 0);
+  { // 4 夕暮れの摩天楼とチャオプラヤー
+    const g = G[4]; ground(g, 0x3a2350); add(g, box(460, .6, 54), new T.MeshStandardMaterial({ color: 0xd0587a, metalness: .4, roughness: .25 }), 0, .2, 0);
     city(g, 120, -170, 170, -150, -38, 62); const k = new T.Group(), l = []; // マハナコン風の「欠けた」塔
     for (let y = 0; y < 30; y++) for (let x = 0; x < 4; x++) for (let z = 0; z < 4; z++) { const a = Math.atan2(z - 1.5, x - 1.5) + Math.PI; if (Math.abs(a - (y / 30 * 6.28)) < .75 && y > 4) continue; if (x % 3 && z % 3) continue; l.push({ x: x * 3.4 - 5, y: y * 3 + 1.5, z: z * 3.4 - 5, sx: 3.3, sy: 2.9, sz: 3.3, c: (x * 7 + y * 5 + z * 3) % 6 ? 0x8fb7d9 : 0xffe0a0 }); }
     inst(k, box(1, 1, 1), new T.MeshStandardMaterial({ roughness: .3, metalness: .2, emissive: 0x2b3f78, emissiveIntensity: .6, flatShading: true }), l); add(k, box(8, 90, 8), M(0x4c5f8c), 0, 45, 0); k.position.set(12, 0, -44); g.add(k);
@@ -221,12 +221,81 @@ window.createWorld = function (canvas, opts) {
     const bs = [0xff5c8a, 0xffb81c, 0x35d6c5].map((c, i) => { const b = boat(c); b.scale.setScalar(1.3); g.add(b); glow(b, c, 11, 1, 3, 0, .5); return [b, i]; });
     updates.push(t => bs.forEach(([b, i]) => b.position.set(((i * 42 - t * 4 + 9060) % 130) - 65, .6, -14 + i * 11)));
   }
-  { // 6 富士山へ帰る
-    const g = G[6]; const f = new T.ConeGeometry(95, 62, 40, 14, true), pa = f.attributes.position, col = [], c = new T.Color();
+  { // 8 富士山へ帰る
+    const g = G[8]; const f = new T.ConeGeometry(95, 62, 40, 14, true), pa = f.attributes.position, col = [], c = new T.Color();
     for (let i = 0; i < pa.count; i++) { const y = pa.getY(i), k = (y + 31) / 62, a = Math.atan2(pa.getZ(i), pa.getX(i)), q = Math.pow(1 - k, 1.35) * 95 + 8 * k + Math.sin(a * 9) * 1.6 * (1 - k); pa.setX(i, Math.cos(a) * q); pa.setZ(i, Math.sin(a) * q); c.set(k > .6 + Math.sin(a * 7) * .07 ? 0xffffff : 0x4b6fae); col.push(c.r, c.g, c.b); }
     f.setAttribute('color', new T.Float32BufferAttribute(col, 3)); f.computeVertexNormals(); add(g, f, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, side: T.DoubleSide }), 20, -14, -120);
-    clouds(g, 40, 140, -36, -22, 9); const p = plane(); g.add(p); updates.push(t => { p.position.set(-4, Math.sin(t * .7) * .8 - 1, 0); p.rotation.z = -.08 + Math.sin(t * .4) * .1; });
+    clouds(g, 40, 140, -36, -22, 9); const p = plane(); g.add(p); updates.push(t => { p.position.set(6, Math.sin(t * .7) * .8 - 1, 0); p.rotation.z = -.08 + Math.sin(t * .4) * .1; });
   }
+
+  { // 3 クラビの海。石灰岩の島とロングテールボート
+    const g = G[3]; ground(g, 0x19b7bd); const sand = add(g, new T.CircleGeometry(70, 48), M(0xffe9bd), 20, .25, 62); sand.rotation.x = -Math.PI / 2; sand.scale.y = .78;
+    const shallow = add(g, new T.CircleGeometry(84, 48), M(0x6fe0d2), 20, .12, 58); shallow.rotation.x = -Math.PI / 2; shallow.scale.y = .86;
+    [[-34, -60, 15, 44], [6, -78, 20, 58], [40, -52, 13, 36], [78, -80, 22, 50], [-84, -84, 24, 52], [24, -44, 6, 17]].forEach(([x, z, w, h], n) => {
+      const q = new T.IcosahedronGeometry(1, 3), P = q.attributes.position;
+      for (let i = 0; i < P.count; i++) { const a = Math.atan2(P.getZ(i), P.getX(i)), y = P.getY(i), b = 1 + Math.sin(a * 5 + n) * .1 + Math.sin(y * 9 + a * 3) * .07 - (y < -.02 && y > -.3 ? .1 : 0); P.setXYZ(i, P.getX(i) * b, y, P.getZ(i) * b); }
+      q.computeVertexNormals(); const m = add(g, q, M(0xd9c6a8), x, h * .28, z); m.scale.set(w, h * .72, w * .9);
+      const tufts = []; for (let i = 0; i < 26; i++) { const a = rnd(6.283), e = rnd(.35, 1.5), s = w * rnd(.16, .3); tufts.push({ x: x + Math.cos(a) * Math.cos(e) * w, y: h * .28 + Math.sin(e) * h * .72, z: z + Math.sin(a) * Math.cos(e) * w * .9, sx: s * 1.3, sy: s, sz: s, c: i % 2 ? 0x2f8f4e : 0x4bab58 }); }
+      inst(g, new T.IcosahedronGeometry(1, 1), new T.MeshStandardMaterial({ flatShading: true, roughness: .9 }), tufts);
+    });
+    const bs = [[0xff5c8a, -6, -8, 1], [0xffb81c, 22, -16, .6], [0xff7a1c, 44, -2, .8]].map(q => { const b = boat(q[0]); g.add(b); return [b, ...q.slice(1)]; });
+    updates.push(t => bs.forEach(([b, x, z, v], i) => { b.position.set(((x - t * 2 * v + 9060) % 120) - 60, .5 + Math.sin(t * 1.3 + i) * .2, z); b.rotation.x = Math.sin(t + i) * .05; }));
+    palms(g, [[30, 20, 11], [37, 26, 13], [45, 16, 10], [-34, 42, 11]]); clouds(g, 7, 130, 74, 96, 1.2);
+  }
+  { // 7 フルムーンパーティー
+    const g = G[7]; const sea = ground(g, 0x3a3fa0); sea.material = new T.MeshStandardMaterial({ color: 0x3f47b4, metalness: .45, roughness: .3 });
+    const sand = add(g, new T.CircleGeometry(80, 48), M(0xc99bb0), 0, .2, 34); sand.rotation.x = -Math.PI / 2; sand.scale.y = .72;
+    const refl = []; for (let i = 0; i < 60; i++) { const d = rnd(1); refl.push(6 + d * 14 + rnd(-4, 4) * (1 + d), .6, -26 - d * 110); } points(g, refl, 0xfff0c0, 5);
+    // DJブース
+    add(g, box(22, 1.4, 9), M(0x3a1550), 8, .9, -14); add(g, box(8, 2.6, 2.4), M(0xff3d8f, .7), 8, 2.9, -12); [-4, 20].forEach(x => { add(g, box(3.6, 9, 3.6), M(0x22102e), x, 5.5, -14); [3.4, 6.8].forEach(y => { const c = add(g, cyl(1.25, 1.25, .2, 20), M(0x35d6c5, .8), x, y + .6, -12.1); c.rotation.x = Math.PI / 2; }); });
+    add(g, box(28, .8, .8), M(0xffe08a, .8), 8, 14.5, -14); [-5.6, 21.6].forEach(x => add(g, box(.8, 14, .8), M(0xffe08a, .5), x, 7.5, -14));
+    const beams = [0xff3d8f, 0x35d6c5, 0xffb81c, 0x8f6bff, 0xff3d8f, 0x35d6c5].map((c, i) => { const q = new T.ConeGeometry(3.4, 46, 12, 1, true); q.translate(0, -23, 0); q.rotateX(Math.PI); const m = add(g, q, new T.MeshBasicMaterial({ color: c, transparent: true, opacity: .16, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }), -3 + i * 4.4, 14, -14); return m; });
+    updates.push(t => beams.forEach((m, i) => { m.rotation.z = Math.sin(t * .9 + i * 1.1) * .6; m.rotation.x = Math.cos(t * .7 + i) * .25; }));
+    const N = 170, C = [0xff3d8f, 0x35ffd0, 0xffe14d, 0xff8a1c, 0x9d7bff], pp = Array.from({ length: N }, (_, i) => ({ x: rnd(-34, 46), y: 1.2, z: rnd(-8, 14), k: rnd(6), c: C[i % 5] }));
+    const crowd = inst(g, new T.CapsuleGeometry(.42, 1.2, 3, 7), new T.MeshStandardMaterial({ emissive: 0xffffff, emissiveIntensity: .12 }), pp), o = new T.Object3D();
+    const sticks = points(g, pp.flatMap(q => [q.x, 3, q.z]), 0x7dffe0, 1.7), S = sticks.geometry.attributes.position;
+    updates.push((t, a) => { if (a !== 7) return; pp.forEach((q, i) => { const j = Math.abs(Math.sin(t * 5 + q.k)) * .8; o.position.set(q.x, 1.1 + j, q.z); o.rotation.z = Math.sin(t * 2.5 + q.k) * .14; o.updateMatrix(); crowd.setMatrixAt(i, o.matrix); S.setXYZ(i, q.x + Math.sin(t * 5 + q.k) * .6, 3 + j, q.z); }); crowd.instanceMatrix.needsUpdate = true; S.needsUpdate = true; });
+    const fires = [[-17, 20], [25, 19]].map(([x, z]) => { add(g, new T.CapsuleGeometry(.5, 1.6, 3, 7), M(0x2b1020), x, 1.6, z); const f = points(g, new Array(72).fill(0), 0xff8a2a, 3.2); f.position.set(x, 3.4, z); return f; });
+    updates.push((t, a) => { if (a !== 7) return; fires.forEach((f, n) => { const A = f.geometry.attributes.position; for (let i = 0; i < 24; i++) { const th = t * 6 + (i % 2) * Math.PI - (i >> 1) * .15 + n; A.setXYZ(i, Math.cos(th) * 2.7, Math.sin(th) * 2.7, Math.sin(t * 2) * .8); } A.needsUpdate = true; }); });
+    palms(g, [[-30, 2, 13], [-38, 12, 15], [40, 4, 14], [48, 14, 12]]);
+  }
+
+  // ---------- 旅のメンバー（デフォルメしたキャラクター） ----------
+  function label(txt, color) {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 80; const x = c.getContext('2d'); x.fillStyle = color; x.beginPath(); x.roundRect(8, 8, 240, 64, 32); x.fill();
+    x.fillStyle = '#2b0d33'; x.font = '900 38px "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, 128, 42);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const s = new T.Sprite(new T.SpriteMaterial({ map: t, fog: false, depthTest: false, transparent: true })); s.renderOrder = 5; s.scale.set(3.1, .97, 1); return s;
+  }
+  // hair=髪色 len=髪の長さ top=上着 inner=中 low=下 skirt=ワンピース・スカートか
+  const MEMBERS = [
+    { n: 'さぁや', tag: '#ffe08a', hair: 0xa9825c, len: 1.15, top: 0xf6f1e6, inner: 0x22202b, low: 0xc9b6a2, skirt: 1 },
+    { n: 'あおい', tag: '#ffb3c9', hair: 0x6e2a2a, len: 2, top: 0xf3e3bd, inner: 0x1f2233, low: 0x9a6238, skirt: 1 },
+    { n: 'さやねえ', tag: '#a8eee2', hair: 0x1f1b22, len: 1.3, top: 0xdcc7a6, inner: 0xdcc7a6, low: 0xdcc7a6, skirt: 1 },
+    { n: 'ぶる', tag: '#bcd0ff', hair: 0x17151b, len: 0, top: 0x26272d, inner: 0x3a3c45, low: 0x33343c, skirt: 0 }
+  ];
+  function member(d) {
+    const g = new T.Group(), b = new T.Group(), S = c => new T.MeshStandardMaterial({ color: c, roughness: .85 }), skin = S(0xf6cfae), hair = S(d.hair); g.add(b);
+    [-.3, .3].forEach(x => { add(b, cyl(.17, .17, 1.2, 8), d.skirt ? skin : S(d.low), x, .6, 0); add(b, box(.34, .2, .55), S(0xffffff), x, .1, .08); });
+    if (d.skirt) add(b, cyl(.55, .95, 1.1, 12), S(d.low), 0, 1.35, 0);
+    add(b, cyl(.5, .68, 1.35, 12), S(d.top), 0, 2.05, 0); add(b, box(.42, 1.2, .2), S(d.inner), 0, 2.08, .56);
+    const arms = [-1, 1].map(s => { const a = new T.Group(); a.position.set(s * .56, 2.6, 0); const q = cyl(.17, .24, 1.1, 8); q.translate(0, -.55, 0); add(a, q, S(d.top)); add(a, new T.SphereGeometry(.18, 8, 6), skin, 0, -1.2, 0); b.add(a); return a; });
+    add(b, new T.SphereGeometry(.92, 20, 16), skin, 0, 3.55, 0); add(b, new T.SphereGeometry(1.02, 20, 12, 0, 6.3, 0, 1.55), hair, 0, 3.66, -.1).rotation.x = -.28;
+    const fr = add(b, new T.SphereGeometry(.97, 16, 8, .45, 2.25, .75, .5), hair, 0, 3.58, .04); fr.material = new T.MeshStandardMaterial({ color: d.hair, roughness: .85, side: T.DoubleSide });
+    if (d.len) { add(b, new T.CapsuleGeometry(.82, d.len * .75, 4, 14), hair, 0, 3.5 - d.len * .42, -.34).scale.z = .62; [-1, 1].forEach(s => add(b, new T.CapsuleGeometry(.2, d.len * .85, 3, 8), hair, s * .84, 3.5 - d.len * .42, .16)); }
+    [-.32, .32].forEach(x => { add(b, new T.SphereGeometry(.1, 8, 8), S(0x2b1a22), x, 3.48, .87).scale.y = 1.35; add(b, new T.SphereGeometry(.13, 8, 6), S(0xff9fa8), x * 1.75, 3.24, .74).scale.set(1, .6, .4); });
+    const sm = add(b, new T.TorusGeometry(.15, .035, 6, 12, Math.PI), S(0xa83a4a), 0, 3.24, .88); sm.rotation.z = Math.PI;
+    const l = label(d.n, d.tag); l.position.y = 5.3; g.add(l); return { g, b, arms };
+  }
+  // [場面, x, y, z, 間隔, 大きさ, 向き, だれ]
+  // [場面, 足もとの高さ, 乗りもの・だれ]。地上の立ち位置は placeCrew() が画面の形に合わせて決める
+  const CREW = [[0, 0, 'plane'], [1, .3, 'boat'], [2, 0], [3, .3], [4, .5], [5, 0], [6, .1], [7, .2, 'bull'], [8, 0, 'plane']], walkers = [];
+  CREW.forEach(([gi, y, how]) => {
+    const team = MEMBERS.filter(d => how !== 'bull' || d.n === 'ぶる').map(member), host = new T.Group(); G[gi].add(host); how === 'plane' ? host.position.set(0, 1.45, -5.5) : walkers.push([gi, y, host, how]);
+    if (how === 'boat') { const b = boat(0xff5c8a); b.children[1].visible = false; b.children.slice(2, 6).forEach(m => { m.visible = false; }); b.scale.setScalar(1.15); b.position.set(.6, 0, 0); host.add(b); }
+    team.forEach((m, i) => { if (how === 'plane') { m.g.scale.setScalar(.6); m.g.position.z = i * 2.7; m.g.rotation.y = gi ? .7 : -.7; } else m.g.position.set(how === 'bull' ? 0 : (i - 1.5) * 3.2, how === 'boat' ? .5 : 0, 0); host.add(m.g); });
+    const ride = how === 'plane' ? G[gi].children.find(c => c.userData.plane) : null; if (ride) ride.add(host);
+    updates.push((t, a) => { if (a !== gi) return; if (how === 'boat') { host.position.y = y + Math.sin(t * 1.3) * .18; host.rotation.z = Math.sin(t) * .02; } team.forEach((m, i) => { const q = t * (gi === 7 ? 5 : 2.6) + i * 1.3; m.b.position.y = how === 'plane' || how === 'boat' ? 0 : Math.abs(Math.sin(q)) * (gi === 7 ? .7 : .22); m.b.rotation.z = Math.sin(q) * .05; m.arms[0].rotation.z = -.25 - (gi === 7 || how === 'plane' ? 2.2 : 0) + Math.sin(q) * .15; m.arms[1].rotation.z = (i + gi) % 2 || gi === 7 || how === 'plane' ? 2.5 + Math.sin(q * 1.6) * .3 : .3; }); });
+  });
 
   // ---------- 空・月・星・光 ----------
   const sky = new T.Mesh(new T.SphereGeometry(700, 32, 18), new T.ShaderMaterial({
@@ -245,9 +314,11 @@ window.createWorld = function (canvas, opts) {
     { a: 0x14104a, b: 0x7a3f8f, l: 0xbfc4ff, i: 1.7, h: 1.1, st: 1, o: [90, 120, 26, 0xfff2cf], p: [-17, 7, 24], t: [0, 1, 0] },
     { a: 0x5b7fd0, b: 0xffa58f, l: 0xffd9b0, i: 2.4, h: 1.3, st: .1, o: [-150, 42, 34, 0xfff0b8], p: [-24, 8, 42], t: [0, 22, -52] },
     { a: 0x1a0d3d, b: 0x8c2f63, l: 0xffb5c8, i: 1, h: 1.3, st: .5, o: [60, 210, 15, 0xfff2cf], p: [1, 5.5, 44], t: [0, 9, -30] },
+    { a: 0x1d8fd8, b: 0xbff0ee, l: 0xfff6dc, i: 2.7, h: 1.6, st: 0, o: [-190, 250, 24, 0xffffff], p: [-14, 7, 38], t: [2, 12, -30] },
+    { a: 0x49358f, b: 0xff8660, l: 0xffb48c, i: 1.9, h: 1.2, st: .25, o: [-120, 60, 38, 0xffdf9a], p: [-12, 17, 58], t: [4, 30, -44] },
     { a: 0x2c8fe0, b: 0xc8ecf4, l: 0xfff3d6, i: 2.7, h: 1.5, st: 0, o: [230, 260, 24, 0xffffff], p: [-15, 6, 32], t: [0, 13, -30] },
     { a: 0x151050, b: 0x5e3a94, l: 0xcfd2ff, i: 1.5, h: 1.05, st: .8, o: [62, 150, 48, 0xfff4d2], p: [-27, 15, 48], t: [0, 12, -20] },
-    { a: 0x49358f, b: 0xff8660, l: 0xffb48c, i: 1.9, h: 1.2, st: .25, o: [-120, 60, 38, 0xffdf9a], p: [-12, 17, 58], t: [4, 30, -44] },
+    { a: 0x0e0b45, b: 0x6a2c9c, l: 0xd6ccff, i: 1.3, h: 1.2, st: 1, o: [40, 150, 60, 0xfff4d2], p: [-16, 9, 42], t: [3, 11, -24] },
     { a: 0x3a8be0, b: 0xffd9c4, l: 0xfff0dc, i: 2.6, h: 1.5, st: 0, o: [-200, 150, 26, 0xffffff], p: [19, 5, 27], t: [4, 2, -10] }
   ].map(k => ({ ...k, a: new T.Color(k.a), b: new T.Color(k.b), l: new T.Color(k.l), oc: new T.Color(k.o[3]) }));
 
@@ -268,10 +339,20 @@ window.createWorld = function (canvas, opts) {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h;
     cam.fov = w / h < .8 ? 74 : 55;
     // 説明カードを避けて被写体を寄せる（縦長は上、横長は右）
-    w / h < 1 ? cam.setViewOffset(w, h, 0, h * .17, w, h) : cam.setViewOffset(w, h, -w * .15, 0, w, h); cam.updateProjectionMatrix(); if (!on || still) draw();
+    w / h < 1 ? cam.setViewOffset(w, h, 0, h * .17, w, h) : cam.setViewOffset(w, h, -w * .15, 0, w, h); cam.updateProjectionMatrix(); placeCrew(); if (!on || still) draw();
+  }
+  function placeCrew() {
+    const c = cam.clone(), tall = cam.aspect < 1, hit = new T.Vector3(), pl = new T.Plane(new T.Vector3(0, 1, 0), 0), R = new T.Raycaster();
+    const fx = tall ? -.1 : .36, fy = tall ? -.22 : -.66, wide = tall ? 1.5 : .84; // 画面上の中心・足もと・横幅（-1〜1）
+    walkers.forEach(([gi, y, host, how]) => {
+      c.position.set(...K[gi].p); c.lookAt(...K[gi].t); c.updateMatrixWorld(); pl.constant = -y;
+      const at = nx => { R.setFromCamera({ x: nx, y: fy }, c); return R.ray.intersectPlane(pl, new T.Vector3()); };
+      const a = at(fx - wide / 2), b = at(fx + wide / 2); if (!a || !b) return; hit.lerpVectors(a, b, .5);
+      const s = Math.min(1.9, a.distanceTo(b) / 12.8); host.position.copy(hit); host.scale.setScalar(how === 'bull' ? s * 1.35 : s); host.rotation.y = Math.atan2(c.position.x - hit.x, c.position.z - hit.z);
+    });
   }
   function draw() {
-    const i = Math.min(5, Math.floor(p)), k = ss(p - i), a = K[i], b = K[i + 1], near = Math.round(i + k), dr = (p - near) * 7;
+    const i = Math.min(END - 1, Math.floor(p)), k = ss(p - i), a = K[i], b = K[i + 1], near = Math.round(i + k), dr = (p - near) * 7;
     A.set(mix(a.p[0], b.p[0], k), mix(a.p[1], b.p[1], k) + Math.sin(k * Math.PI) * 46, mix(a.p[2], b.p[2], k) - (i + k) * GAP);
     B.set(mix(a.t[0], b.t[0], k), mix(a.t[1], b.t[1], k) + Math.sin(k * Math.PI) * 30, mix(a.t[2], b.t[2], k) - (i + k) * GAP);
     cam.position.set(A.x + sx * 5 + dr, Math.max(2, A.y - sy * 2.5), A.z); cam.lookAt(B);
@@ -288,7 +369,7 @@ window.createWorld = function (canvas, opts) {
   size();
   return {
     size, lantern,
-    go(x) { target = Math.min(6, Math.max(0, x)); if (still) { p = Math.round(target); draw(); } },
+    go(x) { target = Math.min(END, Math.max(0, x)); if (still) { p = Math.round(target); draw(); } },
     look(x, y) { if (!still) { mx = x; my = y; } },
     run(x) { if (still || on === x) return; on = x; cancelAnimationFrame(raf); if (x) { last = performance.now(); raf = requestAnimationFrame(loop); } },
     snap(x, t = 5) { target = p = x; now = t; draw(); } // 確認用

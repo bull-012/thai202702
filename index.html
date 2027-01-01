@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>タイ旅 2027</title>
-<meta name="claude:search" content="2027年2月15日から22日（一部は24日まで）のバンコク旅行ワーケーションのしおり（計画案）。平日の昼は仕事、夜と週末は遊ぶ。スクロールすると3Dで羽田を離陸し、地球を越えてバンコクへ。タクシー、トゥクトゥク、キャバレーショー、ボート、列車、満月のビーチパーティーとめぐり、自動再生もできる。下に日程表、フライト候補、予算、予約ToDo、持ち物チェックリスト、現地情報が続く。three.js を使った旅程表、itinerary。">
+<meta name="claude:search" content="2027年2月15日ごろから22日（行きの日は各自、一部は24日まで）のバンコク旅行ワーケーションのしおり（計画案）。平日の昼は仕事、夜と週末は遊ぶ。スクロールすると3Dで羽田を離陸し、地球を越えてバンコクへ。タクシー、トゥクトゥク、キャバレーショー、ボート、列車、満月のビーチパーティーとめぐり、自動再生もできる。下に日程表、フライト候補、予算、予約ToDo、持ち物チェックリスト、現地情報が続く。three.js を使った旅程表、itinerary。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&display=swap">
 <style>
 :root{--paper:#f7f1e1;--card:#fffdf6;--ink:#2d2a33;--red:#b93a26;--blue:#28567f;--green:#3d6b4a;--mark:#ffe27a;--rule:#ded3b5;--tab:calc(64px + env(safe-area-inset-bottom));color-scheme:light}
@@ -122,7 +122,7 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
     <canvas id="c" aria-label="3Dの景色。左右にスワイプで場面を移動、タップでランタン"></canvas>
     <header id="hud"><div id="now" aria-live="polite"></div><button id="fly" type="button">🏮 ランタン</button><div id="prog" aria-hidden="true"></div></header>
   <div class="stops">
-    <article class="stop" id="s0" data-by="羽田を離陸"><div><div class="say pass"><b id="count">2027年2月15日(月) 出発</b><div><div class="route" role="img" aria-label="東京からバンコクへ">HND<i></i>BKK</div><dl><dt>乗客</dt><dd>さぁや、あおい<br>さやねえ、ぶる</dd><dt>行き</dt><dd>2/15(月)</dd><dt>帰り</dt><dd>2/22(月)<br>一部は24(水)</dd></dl><h1>昼は仕事、<wbr>夜はバンコク</h1><p>「次へ」か左右スワイプで旅が進みます。</p></div></div></div></article>
+    <article class="stop" id="s0" data-by="羽田を離陸"><div><div class="say pass"><b id="count">行きは各自・2/15(月)ごろ</b><div><div class="route" role="img" aria-label="東京からバンコクへ">HND<i></i>BKK</div><dl><dt>乗客</dt><dd>さぁや、あおい<br>さやねえ、ぶる</dd><dt>行き</dt><dd>各自<br>15日ごろ</dd><dt>帰り</dt><dd>2/22(月)<br>一部は24(水)</dd></dl><h1>昼は仕事、<wbr>夜はバンコク</h1><p>「次へ」か左右スワイプで旅が進みます。</p></div></div></div></article>
     <article class="stop" id="s1" data-by="空の上"><div><div class="say"><div class="stamp" aria-hidden="true">機内<span>2/15</span></div><b>2/15(月) 夕方</b><h2>4,600km、<wbr>空を越える</h2><p>直行便なら約7時間。時計を2時間戻したら、もう旅の時間です。</p></div></div></article>
     <article class="stop" id="s2" data-by="タクシー"><div><div class="say"><div class="stamp" aria-hidden="true">入国<span>2/15</span></div><b>2/15(月) 夜</b><h2>高速の先に、<wbr>バンコクの灯り</h2><p>空港でSIMと両替をすませて市内へ。荷物を置いたら、夕食とマッサージだけで早寝。</p></div></div></article>
     <article class="stop" id="s3" data-by="ワーケーション"><div><div class="say"><div class="stamp" aria-hidden="true">仕事<span>2/16</span></div><b>2/16(火)〜18(木) 昼</b><h2>昼は仕事、<wbr>夕方から街へ</h2><p>勤務時間は人それぞれ。いちばん遅い人でも日本の18時、タイの16時には終われます。パソコンを閉じたら外へ。</p></div></div></article>
@@ -145,7 +145,7 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
   <h2>昼は働いて、<wbr>夜と週末は遊ぶ</h2>
   <p>これは計画案です。日付、メンバー、バンコク滞在、ワーケーションの形は決定。中身は提案です。航空券も宿もまだ予約していません。</p>
   <div class="facts">
-    <div><strong>2/15 → 2/22</strong>全員。休みは15日、19日、22日</div>
+    <div><strong>〜2/22(月)</strong>行きは各自で、15日ごろ。休みは19日と22日（ほかは各自の移動日）</div>
     <div><strong>〜2/24 早朝</strong>パーティー組。23日は祝日、24日は朝着でそのまま出勤か休み</div>
     <div><strong>仕事は遅くても16:00まで</strong>2/16(火)〜18(木)。タイ時間。19日(金)は有給</div>
     <div><strong>1人 約11〜17万円</strong>ドミの場合。個室（ぶる）は約13〜20万円</div>
@@ -184,7 +184,7 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
 <div class="panel" id="p-money">
 <section class="band plum" id="money">
   <h2>最安値ねらいで、<wbr>約11〜17万円</h2>
-  <p>LCCの往復、ドミトリー7泊、屋台中心の場合です。濃い色が下限、薄い色が上限。ぶるは個室なので約13〜20万円。仕事で会議がある人も個室が安全です。体験を詰め込むほど上がります。</p>
+  <p>LCCの往復、ドミトリー7泊（15日着の場合）、屋台中心の場合です。濃い色が下限、薄い色が上限。ぶるは個室なので約13〜20万円。仕事で会議がある人も個室が安全です。体験を詰め込むほど上がります。</p>
   <div id="bars"></div>
   <p class="small" style="margin-top:16px">1バーツ＝約4.8円（2026年12月末は4.76円前後）。ざっくり「バーツ×5」で暗算できます。お土産は含みません。コワーキングを使うと、1日約4,000円（850バーツ）が加わります。パーティー組の追加分は、往復の移動（行きは夜行バス、帰りは飛行機）と島の1泊、入場料で、飛行機代は未確認の見積もりです。</p>
 </section>
@@ -205,7 +205,7 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
   <p>同じホステルに各自で予約します。朝晩に顔を合わせ、昼と遊びは自由。場所は、電車が使えるアソーク周辺がおすすめです。<b>ぶるは個室</b>。ほかの3人はドミか個室を各自で選びます。</p>
   <div class="cols">
     <div><h3>MRT1本で行ける場所</h3><ul><li>サイアム周辺の買い物：BTSで数駅</li><li>ヤワラート、タラートノイ：ワット・マンコン駅</li><li>カオサン：サムヨート駅からタクシー</li><li>アジアティークの船：BTSサパーンタクシン駅</li></ul></div>
-    <div><h3>選ぶときの条件</h3><ul><li>2/15〜2/22の7泊、無料キャンセル付き</li><li>ドミトリーと個室の両方がある宿。作業スペースと、通話できる場所があるか</li>
+    <div><h3>選ぶときの条件</h3><ul><li>到着日〜2/22（15日着なら7泊）、無料キャンセル付き</li><li>ドミトリーと個室の両方がある宿。作業スペースと、通話できる場所があるか</li>
 <li>1泊の目安：ドミ300〜500バーツ、個室800〜1,500バーツ（スクンビット周辺）</li>
 <li>もっと安くするならカオサン周辺（ドミ200〜400バーツ）。ただし駅が遠い</li><li>速いWi-Fiと机。口コミで回線を確認</li><li>パーティー組の荷物を23日まで預けられる</li></ul></div>
     <div><h3>2/22〜23 パンガン島（パーティー組）</h3><p>会場のハードリン周辺で1泊。朝まで遊ぶとしても、荷物と仮眠のために取ります。最低泊数の条件があれば、サムイ島の宿に切り替え。</p></div>
@@ -283,8 +283,8 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
 {
 const $ = s => document.querySelector(s), put = (s, h) => { $(s).innerHTML = h; };
 const days = [
- ['2/15','月','各自でバンコクへ',[
-  ['出発','各自でバンコクへ','便はそれぞれ。宿で合流します。'],
+ ['2/15ごろ','月','各自でバンコクへ（日は自由）',[
+  ['出発','各自でバンコクへ','出発日も便もそれぞれ。着いた順に宿で合流。下は15日に着く場合。'],
   ['夕方','バンコクに到着','入国、SIM、両替。宿に荷物を置く。'],
   ['20:00','夕食とマッサージ','翌朝は仕事。軽めに。'],
   ['22:00','宿の近くで夜カフェ','疲れていたら寝る。']]],
@@ -334,9 +334,9 @@ const cost = [['航空券（往復）',6.3,8],['宿 7泊（ドミ）',1,1.7],['�
 put('#bars', cost.map(([n,a,b]) => `<div class="bar"><span>${n}</span><div><i style="--hi:${b/16*100}%;--lo:${a/b*100}%"></i></div><span>${a}〜${b}万円</span></div>`).join(''));
 
 const lists = { '#todos': [
- ['1月中旬まで',['2/19(金)の有給を申請','フルムーンパーティーに行く人を決める','会社に海外での勤務を確認し、必要なら申請','タイ大使館に、ビザなし滞在でのリモートワークの扱いを確認','休みを取る（15日、22日。パーティー組は24日も検討）','各自で航空券を予約（帰国組は2/22、パーティー組は2/23発）。受託手荷物の有無も確認','パーティー組：サムイ島往復の航空券を予約','同じ宿を各自で予約（ドミか個室）。島の宿が最優先','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
+ ['1月中旬まで',['2/19(金)の有給を申請','フルムーンパーティーに行く人を決める','会社に海外での勤務を確認し、必要なら申請','タイ大使館に、ビザなし滞在でのリモートワークの扱いを確認','自分の出発日を決めて休みを取る（19日、22日も。パーティー組は24日も検討）','各自で航空券を予約（帰国組は2/22、パーティー組は2/23発）。受託手荷物の有無も確認','パーティー組：サムイ島往復の航空券を予約','同じ宿を各自で予約（ドミか個室）。島の宿が最優先','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
  ['2月上旬まで',['海外旅行保険（飲酒時やけがの補償条件も確認）','カリプソ・キャバレーを予約（公演時刻も公式で確認）','ゾウの施設、料理教室を予約','宿の回線と机を確認。予備のコワーキングも決める','16〜18日の会議を、タイ時間16時（日本18時）までに終わるよう調整','パーティー組：往復の船を予約','eSIMかローミングを決める','配車アプリを入れ、カードとSMS認証を済ませる','外務省「たびレジ」に登録']],
- ['出発直前',['2/13に：TDACを提出（到着日 2/15）','パーティーの開催日と船の時刻を再確認','ゾウの施設の送迎時間と持ち物を確認','行列を見る寺の開始時刻を確認','PM2.5と海外安全情報を確認','オンラインチェックイン']]
+ ['出発直前',['TDACを提出（到着の3日前から。日付は各自の到着日）','パーティーの開催日と船の時刻を再確認','ゾウの施設の送迎時間と持ち物を確認','行列を見る寺の開始時刻を確認','PM2.5と海外安全情報を確認','オンラインチェックイン']]
 ], '#packs': [
  ['忘れたら困るもの',['パスポートとコピー','クレジットカード2枚以上、現金','スマホと充電器','常備薬、整腸剤','モバイルバッテリー。1人2個まで、機内持ち込みのみ。機内での使用は不可（容量の上限は航空会社で確認）']],
  ['仕事道具',['PC、充電器、マウス','ヘッドセット（4人同時の通話に備える）','VPNと2段階認証を、出発前に海外回線で使えるか確認','スマホのテザリング（宿の回線が落ちたとき用）','電源タップ（海外電圧240V対応のもの）']],
@@ -349,7 +349,7 @@ for (const id in lists) put(id, lists[id].map(([t,a],i) => `<div><h3>${t}</h3>${
 document.addEventListener('change', e => { if (e.target.type !== 'checkbox') return; st[e.target.id] = e.target.checked; try { localStorage.setItem('thai2027.checks2', JSON.stringify(st)); } catch (x) {} });
 
 const left = Math.ceil((new Date('2027-02-15T08:00:00+09:00') - Date.now()) / 864e5);
-if (left > 0) $('#count').textContent = `2/15(月) 出発まで あと${left}日`;
+if (left > 0) $('#count').textContent = `行きは各自　2/15まで あと${left}日`;
 }
 </script>
 <script>

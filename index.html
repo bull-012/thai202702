@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #hud{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;pointer-events:none}
 #now,#fly{background:#fffdf6f0;border:0;border-radius:99px;min-height:40px;display:flex;align-items:center;padding:0 16px;font-weight:700;font-size:14px}
 #fly{pointer-events:auto}
-#prog{width:100%;display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+#prog{width:100%;display:grid;grid-template-columns:repeat(14,1fr);gap:3px}
 #prog i{height:5px;border-radius:3px;background:#ffffff80;box-shadow:0 0 3px #0008}#prog i.done{background:var(--mark)}
 .stops{position:absolute;left:10px;right:10px;bottom:76px;pointer-events:none}
 .stop{display:none}.stop.here{display:block}
@@ -125,9 +125,11 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
     <article class="stop" id="s0" data-by="羽田を離陸"><div><div class="say pass"><b id="count">2027年2月15日(月) 出発</b><div><div class="route" role="img" aria-label="東京からバンコクへ">HND<i></i>BKK</div><dl><dt>乗客</dt><dd>さぁや、あおい<br>さやねえ、ぶる</dd><dt>行き</dt><dd>2/15(月)</dd><dt>帰り</dt><dd>2/22(月)<br>一部は24(水)</dd></dl><h1>昼は仕事、<wbr>夜はバンコク</h1><p>「次へ」か左右スワイプで旅が進みます。</p></div></div></div></article>
     <article class="stop" id="s1" data-by="空の上"><div><div class="say"><div class="stamp" aria-hidden="true">機内<span>2/15</span></div><b>2/15(月) 夕方</b><h2>4,600km、<wbr>空を越える</h2><p>直行便なら約7時間。時計を2時間戻したら、もう旅の時間です。</p></div></div></article>
     <article class="stop" id="s2" data-by="タクシー"><div><div class="say"><div class="stamp" aria-hidden="true">入国<span>2/15</span></div><b>2/15(月) 夜</b><h2>高速の先に、<wbr>バンコクの灯り</h2><p>空港でSIMと両替をすませて市内へ。荷物を置いたら、夕食とマッサージだけで早寝。</p></div></div></article>
-    <article class="stop" id="s3" data-by="ワーケーション"><div><div class="say"><div class="stamp" aria-hidden="true">仕事<span>2/16</span></div><b>2/16(火)〜19(金) 昼</b><h2>昼は仕事、<wbr>夕方から街へ</h2><p>勤務時間は人それぞれ。いちばん遅い人でも日本の18時、タイの16時には終われます。パソコンを閉じたら外へ。</p></div></div></article>
+    <article class="stop" id="s3" data-by="ワーケーション"><div><div class="say"><div class="stamp" aria-hidden="true">仕事<span>2/16</span></div><b>2/16(火)〜18(木) 昼</b><h2>昼は仕事、<wbr>夕方から街へ</h2><p>勤務時間は人それぞれ。いちばん遅い人でも日本の18時、タイの16時には終われます。パソコンを閉じたら外へ。</p></div></div></article>
     <article class="stop" id="s4" data-by="トゥクトゥク"><div><div class="say"><div class="stamp" aria-hidden="true">中華街<span>2/16</span></div><b>2/16(火) 夜</b><h2>風を切って<wbr>ヤワラートへ</h2><p>中華街の屋台をはしご。海鮮、麺、最後に甘いもの。翌日も仕事なので、22時には切り上げ。</p></div></div></article>
     <article class="stop" id="s5" data-by="キャバレーショー"><div><div class="say"><div class="stamp" aria-hidden="true">ショー<span>2/17</span></div><b>2/17(水) 夜</b><h2>幕が上がる、<wbr>ニューハーフショー</h2><p>川沿いのアジアティークで「カリプソ・キャバレー」。羽根とスパンコールの舞台を、できるだけ前の席で。</p></div></div></article>
+    <article class="stop" id="s5" data-by="カオサンの夜"><div><div class="say"><div class="stamp" aria-hidden="true">カオサン<span>2/18</span></div><b>2/18(木) 夜</b><h2>翌日は休み。<wbr>カオサンで夜ふかし</h2><p>ムエタイ体験のあと、生演奏のバーからクラブへ。金曜が休みなので、この夜がいちばん長い。</p></div></div></article>
+    <article class="stop" id="s5" data-by="ムエタイ観戦"><div><div class="say"><div class="stamp" aria-hidden="true">観戦<span>2/19</span></div><b>2/19(金) 有給</b><h2>丸一日遊んで、<wbr>夜はムエタイ</h2><p>昼は自転車とウェイクボード。夜はラチャダムヌンのリングサイドで声を出す。</p></div></div></article>
     <article class="stop" id="s6" data-by="ロングテールボート"><div><div class="say"><div class="stamp" aria-hidden="true">運河<span>2/20</span></div><b>2/20(土) 朝</b><h2>ロングテールで、<wbr>川と運河を爆走</h2><p>水しぶきを浴びながら、細い運河の暮らしの中へ。ワット・アルンは船の上から眺めます。</p></div></div></article>
     <article class="stop" id="s7" data-by="水上マーケット"><div><div class="say"><div class="stamp" aria-hidden="true">水上市場<span>2/20</span></div><b>2/20(土) 昼</b><h2>タリンチャンで<wbr>船の上の昼ごはん</h2><p>バンコク市内にある週末だけの水上市場。焼きたての魚と果物で昼食。夜は川沿いで、4人そろって乾杯。</p></div></div></article>
     <article class="stop" id="s8" data-by="ゾウと水浴び"><div><div class="say"><div class="stamp" aria-hidden="true">ゾウ<span>2/21</span></div><b>2/21(日) 昼</b><h2>ゾウと一緒に、<wbr>水浴び</h2><p>乗らない方針の保護施設で、えさやりと水浴び。バンコクから半日で戻れます。</p></div></div></article>
@@ -143,9 +145,9 @@ footer{padding:24px max(4vw,14px) 40px;border-top:2px solid var(--rule)}footer>*
   <h2>昼は働いて、<wbr>夜と週末は遊ぶ</h2>
   <p>これは計画案です。日付、メンバー、バンコク滞在、ワーケーションの形は決定。中身は提案です。航空券も宿もまだ予約していません。</p>
   <div class="facts">
-    <div><strong>2/15 → 2/22</strong>全員。休みは15日と22日。19日(金)は要相談</div>
+    <div><strong>2/15 → 2/22</strong>全員。休みは15日、19日、22日</div>
     <div><strong>〜2/24 早朝</strong>パーティー組。23日は祝日、24日は朝着でそのまま出勤か休み</div>
-    <div><strong>仕事は遅くても16:00まで</strong>2/16(火)〜19(金)。タイ時間。日本の18:00にあたります</div>
+    <div><strong>仕事は遅くても16:00まで</strong>2/16(火)〜18(木)。タイ時間。19日(金)は有給</div>
     <div><strong>1人 約11〜17万円</strong>ドミの場合。個室（ぶる）は約13〜20万円</div>
     <div><strong>さぁや、あおい、さやねえ、ぶる</strong>4人とも一人旅スタイル。手配は各自、宿は同じ。ぶるは個室</div>
   </div>
@@ -297,16 +299,17 @@ const days = [
   ['19:15','カリプソ・キャバレー','2回公演で、もう1回は21:00という情報（19:45と21:45という掲載もあるので予約時に確認）。仕事が延びたら遅い回に。900バーツ前後から。'],
   ['20:45','川沿いで夕食',''],
   ['22:30','夜カフェ','宿の近くなら、スクンビット・ソイ15のTom n Tomsが深夜まで開いているという情報。電源の席あり。']]],
- ['2/18','木','ムエタイ体験の夜',[
-  ['〜16:00','仕事','気分を変えて、コワーキングに行く日にしても。'],
+ ['2/18','木','休み前夜：ムエタイ体験とカオサン',[
+  ['〜16:00','仕事','明日は休み。コワーキングから直接出かけても。'],
   ['18:00','ムエタイの体験レッスン','ジムで1〜2時間。グローブは借りられる所が多い。300〜1,500バーツの幅がある。'],
   ['20:00','タイ古式マッサージ','筋肉痛の前にほぐす。'],
-  ['21:30','カオサンロード（2回目）','裏のランブトリ通りや、川沿いのプラアティット通りのバーへ。生演奏はBrick Bar、踊るならThe Club Khaosan。大型クラブ派はRCAへ（20歳以上、パスポート原本）。']]],
- ['2/19','金','有給は要相談・ムエタイ',[
-  ['昼','有給を取れたら：バンクラチャオを自転車で','渡し船で川向かいの緑の中州へ。取るかは要相談。'],
-  ['〜16:00','仕事する場合','ここまで終われば週末。'],
-  ['19:00','ラチャダムヌン・スタジアムでムエタイ','チャトゥチャックの金曜夜市（18時〜深夜0時）に行く手もある。金曜は19時開始という情報。対戦予定と料金は公式サイトで確認。'],
-  ['21:30','カオサンロードで夜ふかし（3回目）','スタジアムからタクシーで近い。裏のランブトリ通りは落ち着いて飲める。21日(万仏節)は酒類の販売が原則止まるので、ゆっくり飲むならこの夜。']]],
+  ['21:30','カオサンロード（2回目）','翌日は休みなので長めに。裏のランブトリ通りのバーから。生演奏はBrick Bar、踊るならThe Club Khaosan。大型クラブ派はRCAへ（20歳以上、パスポート原本）。']]],
+ ['2/19','金','有給：自転車・ウェイクボード・ムエタイ観戦',[
+  ['10:00','バンクラチャオを自転車で','渡し船で川向かいの緑の中州へ。前夜が遅いので、ゆっくり出発。'],
+  ['13:30','ウェイクボード','ケーブル式なら初心者向き。場所と料金は地図で確認。濡れていい服を持つ。'],
+  ['17:00','宿でシャワーと休憩',''],
+  ['19:00','ラチャダムヌン・スタジアムでムエタイ観戦','金曜は19時開始という情報。対戦予定と料金は公式サイトで確認。'],
+  ['21:30','カオサンロード（3回目）か金曜夜市','スタジアムからはカオサンが近い。夜市派はチャトゥチャックへ（18時〜深夜0時）。21日は酒の販売が原則止まる。']]],
  ['2/20','土','運河と水上マーケット、4人で乾杯',[
   ['9:00','ロングテールで運河めぐり','1時間半〜2時間。800〜1,200バーツの表示。'],
   ['11:30','タリンチャン水上マーケットで昼食','週末の8:00〜17:00ごろだけ。現金を用意。'],
@@ -325,14 +328,14 @@ const days = [
   ['朝〜昼','船でサムイ島、飛行機でバンコクへ','15時ごろまでにバンコクへ戻る。空港近くでシャワーと休憩。'],
   ['21:35〜23:15','バンコクを出発','機内で寝る。']]],
  ['2/24','水','パーティー組：帰国',[['5:45〜6:55','羽田に到着','出勤するなら午後からが安全。']]]];
-put('#sched', days.map(([d,w,t,e]) => `<details class="day"${d === '2/15' ? ' open' : ''}><summary><strong>${d}</strong><span>${w}　${t}</span></summary><div>${e.map(([h,a,b]) => `<div class="ev"><time>${h}</time><div><h3 style="margin:0;font-size:17px">${a}</h3>${b && `<p>${b}</p>`}</div></div>`).join('')}</div></details>`).join(''));
+put('#sched', days.map(([d,w,t,e]) => `<details class="day" open><summary><strong>${d}</strong><span>${w}　${t}</span></summary><div>${e.map(([h,a,b]) => `<div class="ev"><time>${h}</time><div><h3 style="margin:0;font-size:17px">${a}</h3>${b && `<p>${b}</p>`}</div></div>`).join('')}</div></details>`).join(''));
 
 const cost = [['航空券（往復）',6.3,8],['宿 7泊（ドミ）',1,1.7],['宿 7泊（個室・ぶる）',2.7,5],['食費',1.2,2],['体験・ショー・交通',2.5,4.5],['SIM・保険など',0.2,0.6],['パーティー組の追加',2.5,5]];
 put('#bars', cost.map(([n,a,b]) => `<div class="bar"><span>${n}</span><div><i style="--hi:${b/16*100}%;--lo:${a/b*100}%"></i></div><span>${a}〜${b}万円</span></div>`).join(''));
 
 const lists = { '#todos': [
- ['1月中旬まで',['2/19(金)に有給を取るか、会社やチームに相談','フルムーンパーティーに行く人を決める','会社に海外での勤務を確認し、必要なら申請','タイ大使館に、ビザなし滞在でのリモートワークの扱いを確認','休みを取る（15日、22日。パーティー組は24日も検討）','各自で航空券を予約（帰国組は2/22、パーティー組は2/23発）。受託手荷物の有無も確認','パーティー組：サムイ島往復の航空券を予約','同じ宿を各自で予約（ドミか個室）。島の宿が最優先','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
- ['2月上旬まで',['海外旅行保険（飲酒時やけがの補償条件も確認）','カリプソ・キャバレーを予約（公演時刻も公式で確認）','ムエタイ観戦、ゾウの施設、料理教室を予約','宿の回線と机を確認。予備のコワーキングも決める','16〜19日の会議を、タイ時間16時（日本18時）までに終わるよう調整','パーティー組：往復の船を予約','eSIMかローミングを決める','配車アプリを入れ、カードとSMS認証を済ませる','外務省「たびレジ」に登録']],
+ ['1月中旬まで',['2/19(金)の有給を申請','フルムーンパーティーに行く人を決める','会社に海外での勤務を確認し、必要なら申請','タイ大使館に、ビザなし滞在でのリモートワークの扱いを確認','休みを取る（15日、22日。パーティー組は24日も検討）','各自で航空券を予約（帰国組は2/22、パーティー組は2/23発）。受託手荷物の有無も確認','パーティー組：サムイ島往復の航空券を予約','同じ宿を各自で予約（ドミか個室）。島の宿が最優先','パスポートの残存期間を確認。6か月以上が目安（正式な要件は大使館か航空会社で確認）']],
+ ['2月上旬まで',['海外旅行保険（飲酒時やけがの補償条件も確認）','カリプソ・キャバレーを予約（公演時刻も公式で確認）','ムエタイ観戦、ゾウの施設、料理教室を予約','宿の回線と机を確認。予備のコワーキングも決める','16〜18日の会議を、タイ時間16時（日本18時）までに終わるよう調整','パーティー組：往復の船を予約','eSIMかローミングを決める','配車アプリを入れ、カードとSMS認証を済ませる','外務省「たびレジ」に登録']],
  ['出発直前',['2/13に：TDACを提出（到着日 2/15）','パーティーの開催日と船の時刻を再確認','ゾウの施設の送迎時間と持ち物を確認','行列を見る寺の開始時刻を確認','PM2.5と海外安全情報を確認','オンラインチェックイン']]
 ], '#packs': [
  ['忘れたら困るもの',['パスポートとコピー','クレジットカード2枚以上、現金','スマホと充電器','常備薬、整腸剤','モバイルバッテリー。1人2個まで、機内持ち込みのみ。機内での使用は不可（容量の上限は航空会社で確認）']],
